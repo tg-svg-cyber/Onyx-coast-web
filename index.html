@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>Onyx Coast Web | Custom Websites for Local Businesses</title>
+  <meta name="description" content="Fast, custom mobile-first websites and interactive quote tools built around your local business in Palm Beach County. $250 walk-away or $150 + $45/mo managed.">
+
+  <!-- Social / DM Link Preview Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Onyx Coast Web | Custom Websites for Local Businesses">
+  <meta property="og:description" content="Custom mobile-first websites, quote calculators, and booking hubs built around your business—barbers, auto parts, detailing, lawn care & more.">
+
+  <!-- Inline SVG Favicon (Jet-black mark with Coastal Teal emblem) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Cpath d='M9 22L16 9l7 13H9z' fill='none' stroke='%2314b8a6' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#hero-headline" class="skip-link">Skip to main content</a>
+
+  <!-- =====================================================================
+       1. STICKY HEADER
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <span id="nav-studio-name">Onyx Coast Web</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#what-we-build">What We Build</a></li>
+          <li><a href="#showcase">Example Work</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#ongoing-care">Ongoing Care</a></li>
+          <li><a href="#about">About &amp; Contact</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#request" class="btn btn-primary btn-sm">Free Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         2. SPLIT HERO WITH LIVE INTERACTIVE NICHE-SWITCHING PHONE PREVIEW
+         =================================================================== -->
+    <section id="top" class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container hero-split">
+        <!-- LEFT: Value Proposition & Proof Stats -->
+        <div class="hero-copy">
+          <p class="hero-badge" id="hero-badge">Palm Beach County • Fast Custom Websites</p>
+          <h1 id="hero-headline" tabindex="-1">
+            <span id="hero-headline-lead">Websites Built Around How</span>
+            <span class="text-gradient" id="hero-headline-accent">Your Business Actually Works.</span>
+          </h1>
+          <p class="hero-subheadline" id="hero-subheadline">
+            Custom mobile-first sites and interactive quote tools tailored to your exact business.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#request" class="btn btn-primary btn-lg" id="hero-primary-cta">Request a Free Demo</a>
+            <a href="#showcase" class="btn btn-outline btn-lg" id="hero-secondary-cta">See What We Build</a>
+          </div>
+
+          <dl class="hero-stats" id="hero-stats"></dl>
+        </div>
+
+        <!-- RIGHT: Interactive Live Niche Preview Stage -->
+        <div class="hero-stage">
+          <div class="stage-chrome">
+            <p class="stage-label">Tap an industry — watch the site adapt live:</p>
+
+            <!-- Accessible Tablist (with color + underline border per Modern Web Guidance) -->
+            <div class="niche-tablist" role="tablist" aria-label="Preview website by industry">
+              <button type="button" role="tab" id="tab-detailing" aria-selected="true" tabindex="0" data-niche="detailing">
+                Detailing
+              </button>
+              <button type="button" role="tab" id="tab-barber" aria-selected="false" tabindex="-1" data-niche="barber">
+                Barbershop
+              </button>
+              <button type="button" role="tab" id="tab-parts" aria-selected="false" tabindex="-1" data-niche="parts">
+                Auto Parts
+              </button>
+            </div>
+          </div>
+
+          <!-- Sleek Floating Phone Frame Hosting Live Interactive Mini-Sites -->
+          <div class="phone-frame" id="phone-frame" data-theme="detailing">
+            <div class="phone-topbar" aria-hidden="true">
+              <span class="phone-notch"></span>
+              <span class="phone-url" id="phone-url">https://cinderandgloss.com</span>
+            </div>
+
+            <div class="phone-panels">
+              <!-- PANEL 1: MOBILE DETAILING -->
+              <div role="tabpanel" id="panel-detailing" aria-labelledby="tab-detailing" class="phone-panel">
+                <div class="mock-inner">
+                  <div class="mock-hero mock-hero-detailing">
+                    <span class="mock-tag">100% Mobile • Palm Beach</span>
+                    <p class="mock-brand">Cinder &amp; Gloss</p>
+                    <p class="mock-sub">Showroom shine in your driveway.</p>
+                  </div>
+                  <p class="mock-label">Tap to test live quote calculator:</p>
+                  <div class="mock-chips" data-mock-group="detailing">
+                    <button type="button" class="mock-chip is-active" data-price="$155" data-note="Sedan • Deep Interior Reset">Sedan</button>
+                    <button type="button" class="mock-chip" data-price="$180" data-note="SUV • Deep Interior Reset">SUV</button>
+                    <button type="button" class="mock-chip" data-price="$285" data-note="Luxury • Full Showroom Detail">Luxury</button>
+                  </div>
+                  <div class="mock-quote-bar">
+                    <div>
+                      <span class="mock-est-label" id="mock-note-detailing">Sedan • Deep Interior Reset</span>
+                      <strong class="mock-est-price" id="mock-price-detailing">$155</strong>
+                    </div>
+                    <a href="demos/cinder-and-gloss/index.html" id="mock-detailing-demo-link" class="mock-cta" target="_blank" rel="noopener noreferrer">Open Demo</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL 2: BARBERSHOP -->
+              <div role="tabpanel" id="panel-barber" aria-labelledby="tab-barber" class="phone-panel" hidden="until-found">
+                <div class="mock-inner">
+                  <div class="mock-hero mock-hero-barber">
+                    <span class="mock-tag">Walk-Ins &amp; Bookings • WPB</span>
+                    <p class="mock-brand">Crown Line Cuts</p>
+                    <p class="mock-sub">Sharp fades, clean lineups, zero wait.</p>
+                  </div>
+                  <p class="mock-label">Tap a service to preview booking:</p>
+                  <div class="mock-chips" data-mock-group="barber">
+                    <button type="button" class="mock-chip is-active" data-price="$40" data-note="Skin Fade • 35 mins">Skin Fade</button>
+                    <button type="button" class="mock-chip" data-price="$55" data-note="Cut &amp; Beard • 50 mins">Cut + Beard</button>
+                    <button type="button" class="mock-chip" data-price="$70" data-note="VIP Hot Towel • 60 mins">VIP Cut</button>
+                  </div>
+                  <div class="mock-quote-bar">
+                    <div>
+                      <span class="mock-est-label" id="mock-note-barber">Skin Fade • 35 mins</span>
+                      <strong class="mock-est-price" id="mock-price-barber">$40</strong>
+                    </div>
+                    <a href="#request" class="mock-cta">Book Chair</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL 3: AUTO PARTS SHOP -->
+              <div role="tabpanel" id="panel-parts" aria-labelledby="tab-parts" class="phone-panel" hidden="until-found">
+                <div class="mock-inner">
+                  <div class="mock-hero mock-hero-parts">
+                    <span class="mock-tag">Same-Day Pickup • Local Shop</span>
+                    <p class="mock-brand">Palm Coast Auto Parts</p>
+                    <p class="mock-sub">OEM &amp; performance parts ready today.</p>
+                  </div>
+                  <p class="mock-label">Tap a category to check stock:</p>
+                  <div class="mock-chips" data-mock-group="parts">
+                    <button type="button" class="mock-chip is-active" data-price="In Stock" data-note="Ceramic Pads &amp; Slotted Rotors">Brakes</button>
+                    <button type="button" class="mock-chip" data-price="Same Day" data-note="Cold Air Intakes &amp; Exhausts">Performance</button>
+                    <button type="button" class="mock-chip" data-price="Verified" data-note="OEM Filters, Fluids &amp; Belts">OEM Fluids</button>
+                  </div>
+                  <div class="mock-quote-bar">
+                    <div>
+                      <span class="mock-est-label" id="mock-note-parts">Ceramic Pads &amp; Slotted Rotors</span>
+                      <strong class="mock-est-price" id="mock-price-parts">In Stock</strong>
+                    </div>
+                    <a href="#request" class="mock-cta">Check Fit</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. BEFORE VS. AFTER (Why Local Business Owners Switch)
+         =================================================================== -->
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Why Upgrade</p>
+          <h2>Stop Losing Local Customers To Slow DMs &amp; Missing Links</h2>
+          <p class="section-subtitle">
+            Most local businesses lose easy jobs simply because people can't see their prices or reach them cleanly on a phone.
+          </p>
+        </div>
+
+        <div class="compare-grid reveal">
+          <article class="compare-card compare-before">
+            <div class="compare-head">
+              <span class="compare-dot compare-dot-bad" aria-hidden="true">×</span>
+              <h3 id="compare-before-title">Without a Real Site</h3>
+            </div>
+            <ul class="compare-list" id="compare-before-list" role="list"></ul>
+          </article>
+
+          <article class="compare-card compare-after">
+            <div class="compare-head">
+              <span class="compare-dot compare-dot-good" aria-hidden="true">✓</span>
+              <h3 id="compare-after-title">With Onyx Coast Web</h3>
+            </div>
+            <ul class="compare-list" id="compare-after-list" role="list"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. WHAT WE BUILD (Versatile Multi-Industry Capabilities)
+         =================================================================== -->
+    <section id="what-we-build" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Tailored To Your Niche</p>
+          <h2>We Adapt To Your Business — Not The Other Way Around</h2>
+          <p class="section-subtitle">
+            Every industry works differently. Whether you cut hair, sell car parts, detail vehicles, or run a local crew, we shape the layout and features around what turns visitors into paying customers.
+          </p>
+        </div>
+
+        <div class="industries-grid" id="industries-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. LIVE EXAMPLE WORK & CREDIBILITY SHOWCASE
+         =================================================================== -->
+    <section id="showcase" class="section section-tinted">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">See The Quality First</p>
+          <h2>Live Concept Demo &amp; Adaptable Blueprints</h2>
+          <p class="section-subtitle">
+            Tap through a real interactive build below so you can judge our design craft, speed, and mobile usability firsthand.
+          </p>
+        </div>
+
+        <!-- Featured Live Concept Demo (Cinder & Gloss) -->
+        <article class="featured-demo reveal">
+          <a href="demos/cinder-and-gloss/index.html" id="demo-img-link" class="demo-visual" target="_blank" rel="noopener noreferrer" aria-label="Open Cinder &amp; Gloss Mobile Detailing live concept demo">
+            <img
+              id="demo-img"
+              src="assets/cinder-preview.jpg"
+              alt="Cinder & Gloss Mobile Detailing concept website preview"
+              width="1408"
+              height="768"
+              loading="lazy"
+            >
+            <span class="demo-pill" id="demo-badge">Live Concept Demo</span>
+          </a>
+
+          <div class="demo-content">
+            <p class="demo-eyebrow">Credibility Example — Mobile Detailing Concept</p>
+            <h3 id="demo-title">Cinder &amp; Gloss Mobile Detailing</h3>
+            <p class="demo-desc" id="demo-subtitle"></p>
+
+            <ul class="feature-list" id="demo-features" role="list"></ul>
+
+            <div class="demo-actions">
+              <a
+                href="#"
+                id="demo-live-link"
+                class="btn btn-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Live Demo
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </a>
+              <a href="#request" class="btn btn-outline">Build One For My Business</a>
+            </div>
+            <p class="demo-hint" id="demo-link-note" hidden></p>
+          </div>
+        </article>
+
+        <!-- Other Niches We Build To Order -->
+        <div class="adapt-header">
+          <h3>Also Custom-Built To Order For:</h3>
+        </div>
+        <div class="adapt-grid" id="adapt-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. TRANSPARENT PRICING
+         =================================================================== -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Honest, Upfront Pricing</p>
+          <h2>Simple Plans. Zero Long-Term Contracts.</h2>
+          <p class="section-subtitle">
+            Pick a flat one-time handoff or save $55 upfront with our Managed Plan—we handle your .com domain, hosting, security, and monthly updates for you.
+          </p>
+        </div>
+
+        <div class="pricing-grid" id="pricing-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. ONGOING CARE & CLIENT RETENTION PILLARS
+         =================================================================== -->
+    <section id="ongoing-care" class="section section-tinted">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Built For Long-Term Peace Of Mind</p>
+          <h2>Why Local Business Owners Stay On Our Managed Plan</h2>
+          <p class="section-subtitle">
+            Launching your site is just Day 1. We keep it sharp, secure, and updated month after month—and you stay because it's worth it, never because of a contract.
+          </p>
+        </div>
+
+        <div class="retention-grid" id="retention-grid"></div>
+
+        <!-- Simple 3-step launch strip right underneath -->
+        <div class="process-wrap reveal">
+          <p class="process-kicker">How Getting Started Works</p>
+          <ol class="process-grid" id="process-grid" role="list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         8. DIRECT CLIENT REQUEST & FREE DEMO INTAKE FORM
+         =================================================================== -->
+    <section id="request" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Get Started</p>
+          <h2 id="request-heading">Request a Free Demo or Project Quote</h2>
+          <p class="section-subtitle">
+            Tell us a little about your business and what you want your website to do—we'll reply quickly with ideas or a live preview you can test on your phone.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <!-- LEFT: Client Request Form -->
+          <form
+            id="intake-form"
+            class="intake-card"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+            aria-labelledby="request-heading"
+            novalidate
+          >
+            <!-- Honeypot spam trap -->
+            <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" aria-hidden="true">
+
+            <!-- Interest / Plan Selector (4 exclusive choices -> native radios) -->
+            <fieldset class="plan-fieldset">
+              <legend>1. What are you interested in?</legend>
+              <div class="plan-radio-grid">
+                <div class="choice-card">
+                  <input type="radio" name="planChoice" id="plan-demo" value="Free Demo Preview First" class="choice-input visually-hidden" checked>
+                  <label for="plan-demo" class="choice-label">
+                    <span class="choice-title">Free Demo Preview</span>
+                    <span class="choice-sub">See a sample before deciding</span>
+                  </label>
+                </div>
+
+                <div class="choice-card">
+                  <input type="radio" name="planChoice" id="plan-walkaway" value="Walk-Away Build ($250 one-time)" class="choice-input visually-hidden">
+                  <label for="plan-walkaway" class="choice-label">
+                    <span class="choice-title">Walk-Away ($250)</span>
+                    <span class="choice-sub">One-time build &amp; file handoff</span>
+                  </label>
+                </div>
+
+                <div class="choice-card">
+                  <input type="radio" name="planChoice" id="plan-managed" value="Managed Plan ($150 setup + $45/mo)" class="choice-input visually-hidden">
+                  <label for="plan-managed" class="choice-label">
+                    <span class="choice-title">Managed Plan ($150 + $45/mo)</span>
+                    <span class="choice-sub">.com, hosting, security &amp; 2 edits/mo</span>
+                  </label>
+                </div>
+
+                <div class="choice-card">
+                  <input type="radio" name="planChoice" id="plan-custom" value="Custom Site or Mini-App ($350+)" class="choice-input visually-hidden">
+                  <label for="plan-custom" class="choice-label">
+                    <span class="choice-title">Custom / Mini-App ($350+)</span>
+                    <span class="choice-sub">3–5 pages, catalog, or custom portal</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="details-fieldset">
+              <legend>2. Tell us about you &amp; your business</legend>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="client-name">Your Name <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="client-name"
+                    name="name"
+                    required
+                    minlength="2"
+                    maxlength="100"
+                    autocomplete="name"
+                    enterkeyhint="next"
+                    placeholder="Alex Rivera"
+                    data-error="client-name-error"
+                  >
+                  <div id="client-name-error" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Please enter your name.
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="business-name">Business Name <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="business-name"
+                    name="business_name"
+                    required
+                    minlength="2"
+                    maxlength="120"
+                    autocomplete="organization"
+                    enterkeyhint="next"
+                    placeholder="e.g. Prime Cuts Barbershop"
+                    data-error="business-name-error"
+                  >
+                  <div id="business-name-error" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Please enter your business name (or idea name).
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="business-type">Type of Business / Industry <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="business-type"
+                    name="industry"
+                    required
+                    minlength="2"
+                    maxlength="100"
+                    enterkeyhint="next"
+                    placeholder="Barber, Auto Parts, Lawn Care..."
+                    data-error="business-type-error"
+                  >
+                  <div id="business-type-error" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Let us know what kind of business you run.
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="client-email">Email Address <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="email"
+                    id="client-email"
+                    name="email"
+                    required
+                    inputmode="email"
+                    autocomplete="email"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="next"
+                    placeholder="you@yourbusiness.com"
+                    data-error="client-email-error"
+                  >
+                  <div id="client-email-error" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Please enter a valid email address so we can reply.
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="client-phone">Phone or Instagram Handle <span class="opt">(optional)</span></label>
+                  <input
+                    type="text"
+                    id="client-phone"
+                    name="phone_or_ig"
+                    autocomplete="tel"
+                    enterkeyhint="next"
+                    placeholder="(561) 555-0190 or @yourshop"
+                  >
+                </div>
+
+                <div class="field">
+                  <label for="client-city">City / Service Area <span class="opt">(optional)</span></label>
+                  <input
+                    type="text"
+                    id="client-city"
+                    name="city"
+                    autocomplete="address-level2"
+                    enterkeyhint="next"
+                    placeholder="West Palm Beach, FL"
+                  >
+                </div>
+
+                <div class="field field-full">
+                  <label for="project-notes">What do you want your website to do? <span class="req" aria-hidden="true">*</span></label>
+                  <span id="notes-hint" class="field-hint">Share your main services, booking link, colors, or goals</span>
+                  <textarea
+                    id="project-notes"
+                    name="project_details"
+                    rows="4"
+                    required
+                    minlength="10"
+                    enterkeyhint="done"
+                    aria-describedby="notes-hint"
+                    placeholder="e.g. We're a local car parts & accessories shop—want a clean dark site showing our top categories, shop hours, and a quick form where customers ask if a part is in stock..."
+                    data-error="project-notes-error"
+                  ></textarea>
+                  <div id="project-notes-error" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Please share a sentence or two about what you'd like built.
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="submit-row">
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-request-btn">
+                Send Project Request
+              </button>
+              <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+
+          <!-- RIGHT: Meet the Founder & Direct Contact Card -->
+          <aside id="about" class="founder-card" aria-label="Founder and direct contact details">
+            <div class="founder-top">
+              <div class="founder-avatar" aria-hidden="true">GT</div>
+              <div>
+                <p class="eyebrow">Direct Local Contact</p>
+                <h3 id="founder-heading">Work Directly With The Builder</h3>
+              </div>
+            </div>
+            <p class="founder-bio" id="founder-bio"></p>
+
+            <dl class="contact-list">
+              <div>
+                <dt>Founder</dt>
+                <dd id="founder-name">Gavin T.</dd>
+              </div>
+              <div>
+                <dt>Based In</dt>
+                <dd id="founder-location">West Palm Beach, FL</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:OnyxCoastWeb.FL@gmail.com" id="contact-email-link">OnyxCoastWeb.FL@gmail.com</a></dd>
+              </div>
+              <div id="contact-ig-row">
+                <dt>Business Instagram</dt>
+                <dd>
+                  <a href="#" id="contact-ig-link" target="_blank" rel="noopener noreferrer">@onyxcoastweb</a>
+                </dd>
+              </div>
+              <div id="contact-phone-row" hidden>
+                <dt>Phone</dt>
+                <dd><a href="#" id="contact-phone-link"></a></dd>
+              </div>
+              <div>
+                <dt>Response Time</dt>
+                <dd id="contact-response-time">Usually replies within 24 hours</dd>
+              </div>
+            </dl>
+
+            <div class="founder-cta-stack">
+              <a href="#" id="direct-ig-btn" class="btn btn-outline btn-block" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+                DM Us On Instagram
+              </a>
+              <a href="#" id="direct-email-btn" class="btn btn-ghost-dark btn-block">
+                Email Directly
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         9. FAQ & POLICIES ACCORDION (Native <details> + <summary>)
+         =================================================================== -->
+    <section id="faq" class="section section-tinted" aria-labelledby="faq-heading">
+      <div class="container container-narrow">
+        <div class="section-header reveal">
+          <p class="eyebrow">Clear Policies</p>
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="accordion" id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       10. FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand" id="footer-studio-name">Onyx Coast Web</p>
+        <p class="footer-sub" id="footer-location">West Palm Beach &amp; Palm Beach County, FL</p>
+      </div>
+
+      <ul class="footer-links" role="list">
+        <li><a href="#what-we-build">What We Build</a></li>
+        <li><a href="#showcase">Example Work</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#ongoing-care">Ongoing Care</a></li>
+        <li><a href="#request">Contact</a></li>
+        <li><a href="#" id="footer-ig-link" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year"></span> <span id="footer-copyright">Onyx Coast Web</span> • Founded by <span id="footer-founder">Gavin T.</span></p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       11. STICKY MOBILE CONVERSION BAR (Phones only)
+       ===================================================================== -->
+  <div class="mobile-sticky-bar">
+    <a href="#pricing" class="btn btn-outline btn-sm">See Pricing</a>
+    <a href="#request" class="btn btn-primary btn-sm">Request Free Demo</a>
+  </div>
+
+  <!-- =====================================================================
+       12. NATIVE <dialog> CONFIRMATION MODAL
+       ===================================================================== -->
+  <dialog id="request-dialog" class="request-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-body">
+      <form method="dialog" class="dialog-close-form">
+        <button type="submit" value="close" class="dialog-close-btn" aria-label="Close confirmation dialog">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </form>
+
+      <div class="dialog-icon" aria-hidden="true">✓</div>
+      <h2 id="dialog-title">Request Ready!</h2>
+      <p id="dialog-message" class="dialog-message"></p>
+      <div class="dialog-recap" id="dialog-recap"></div>
+
+      <form method="dialog" class="dialog-actions">
+        <a href="#" id="dialog-mailto-link" class="btn btn-outline">Send via Email App</a>
+        <button type="submit" value="close" class="btn btn-primary">Done</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

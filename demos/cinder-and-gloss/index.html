@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Declare dark theme early to prevent white flash & theme native browser chrome -->
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090b10">
+
+  <title>Instant Quote &amp; Booking</title>
+  <meta name="description" content="Get an instant quote and book your appointment online in 30 seconds.">
+
+  <!-- Social / SMS link preview metadata (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cinder &amp; Gloss Mobile Detailing | Instant Quote &amp; Booking">
+  <meta property="og:description" content="Transparent upfront pricing—build your instant mobile detailing quote in 30 seconds.">
+
+  <!-- Crisp inline SVG favicon (no broken /favicon.ico 404 in browser console) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090b10'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%232563eb'/%3E%3C/svg%3E">
+
+  <!-- Modern Google Fonts (falls back cleanly to system fonts offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS Layer: dark automotive palette, layout, responsive breakpoints, and animations -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip link targets main heading with tabindex="-1" for keyboard & screen magnifier users -->
+  <a href="#hero-headline" class="skip-link">Skip to main content</a>
+
+  <!-- =====================================================================
+       1. HEADER & NAVIGATION (Semantic <header> + <nav>)
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" id="brand-logo">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="nav-brand-name">Business Name</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#quote">Instant Quote</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li id="nav-reviews-item" hidden><a href="#reviews">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#" id="nav-phone-link" class="phone-link">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span id="nav-phone-text" class="phone-link-text">(555) 000-0000</span>
+        </a>
+        <a href="#quote" class="btn btn-primary btn-sm">Instant Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         2. HERO SECTION (LCP high-priority hero image + single H1)
+         =================================================================== -->
+    <section id="top" class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          id="hero-img"
+          src="assets/hero-detailing.jpg"
+          alt=""
+          width="1408"
+          height="768"
+          fetchpriority="high"
+        >
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="hero-badge" id="hero-badge">100% Mobile Service</p>
+        <h1 id="hero-headline" tabindex="-1">Showroom Shine Without Leaving Your Driveway.</h1>
+        <p class="hero-subheadline" id="hero-subheadline">
+          Transparent upfront pricing—build your instant quote in 30 seconds.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#quote" class="btn btn-primary btn-lg" id="hero-primary-cta">
+            Get Instant Quote
+          </a>
+          <a href="#" class="btn btn-glass btn-lg" id="hero-secondary-cta">
+            Call or Text Now
+          </a>
+        </div>
+
+        <p class="hero-meta">
+          <span id="hero-city">Serving Local Area</span>
+          <span aria-hidden="true">•</span>
+          <span id="hero-hours">Mon–Sat</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. TRUST BAR (Populated dynamically from config.js)
+         =================================================================== -->
+    <section class="trust-bar">
+      <div class="container">
+        <ul class="trust-grid" id="trust-grid" role="list"></ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. SERVICES & PACKAGES (Populated dynamically from config.js)
+         =================================================================== -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Packages</p>
+          <h2 id="services-heading">Simple Packages. Zero Surprise Fees.</h2>
+          <p class="section-subtitle">
+            Tap any package below to pre-load it into the Instant Quote calculator.
+          </p>
+        </div>
+
+        <div class="services-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. INTERACTIVE INSTANT QUOTE CALCULATOR & BOOKING FORM
+         =================================================================== -->
+    <section id="quote" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" id="quote-eyebrow">Transparent Upfront Pricing</p>
+          <h2 id="quote-heading">Build Your Instant Quote</h2>
+          <p class="section-subtitle" id="quote-subtitle">
+            Pick your options below for an immediate price &amp; time estimate.
+          </p>
+        </div>
+
+        <form
+          id="quote-form"
+          class="quote-layout"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          aria-labelledby="quote-heading"
+          novalidate
+        >
+          <!-- Hidden spam honeypot (ignored by real users & screen readers) -->
+          <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" aria-hidden="true">
+
+          <!-- LEFT COLUMN: Interactive Calculator Steps -->
+          <div class="quote-steps">
+            <!-- Step 1: Size Selector (2–5 exclusive options -> native radio inputs) -->
+            <fieldset class="step-card">
+              <legend id="size-step-legend">1. Select Vehicle Size</legend>
+              <div class="option-grid option-grid-2" id="size-options-container"></div>
+            </fieldset>
+
+            <!-- Step 2: Package Selector (2–5 exclusive options -> native radio inputs) -->
+            <fieldset class="step-card">
+              <legend id="package-step-legend">2. Choose Your Package</legend>
+              <div class="option-grid option-grid-3" id="package-options-container"></div>
+            </fieldset>
+
+            <!-- Step 3: Optional Add-Ons (hidden automatically if config.addons is empty) -->
+            <fieldset class="step-card" id="addons-step">
+              <legend id="addons-step-legend">3. Optional Add-Ons</legend>
+              <div class="addon-grid" id="addons-container"></div>
+            </fieldset>
+
+            <!-- Step 4: Customer Contact Details (proper labels, autocomplete, post-interaction validation) -->
+            <fieldset class="step-card">
+              <legend id="contact-step-legend">4. Lock In Your Quote</legend>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="customer-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="customer-name"
+                    name="name"
+                    required
+                    minlength="2"
+                    maxlength="100"
+                    autocomplete="name"
+                    enterkeyhint="next"
+                    placeholder="Jordan Rivera"
+                    data-error="name-error"
+                  >
+                  <div id="name-error" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Please enter your name (at least 2 characters).
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="customer-phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+                  <span id="phone-hint" class="field-hint">10-digit US number for fast text confirmation</span>
+                  <input
+                    type="tel"
+                    id="customer-phone"
+                    name="phone"
+                    required
+                    inputmode="tel"
+                    autocomplete="tel"
+                    pattern=".*(\d.*){10,}"
+                    enterkeyhint="next"
+                    placeholder="(561) 555-0148"
+                    aria-describedby="phone-hint"
+                    data-error="phone-error"
+                  >
+                  <div id="phone-error" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Please enter a valid 10-digit phone number.
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="customer-email">Email Address <span class="opt">(optional)</span></label>
+                  <input
+                    type="email"
+                    id="customer-email"
+                    name="email"
+                    inputmode="email"
+                    autocomplete="email"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="next"
+                    placeholder="you@example.com"
+                    data-error="email-error"
+                  >
+                  <div id="email-error" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Enter an email address like you@example.com (or leave blank).
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="customer-address" id="address-field-label">Service Address or Neighborhood <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="customer-address"
+                    name="address"
+                    required
+                    autocomplete="street-address"
+                    enterkeyhint="next"
+                    placeholder="123 Oak Ridge Dr or ZIP"
+                    data-error="address-error"
+                  >
+                  <div id="address-error" class="error-msg">
+                    <span role="img" aria-label="Error">!</span> Please enter your address, neighborhood, or ZIP code.
+                  </div>
+                </div>
+
+                <div class="field field-full">
+                  <label for="customer-notes">Vehicle &amp; Preferred Day / Time <span class="opt">(optional)</span></label>
+                  <textarea
+                    id="customer-notes"
+                    name="notes"
+                    rows="3"
+                    enterkeyhint="done"
+                    placeholder="e.g. 2021 Honda CR-V, Thursday morning works best..."
+                  ></textarea>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- RIGHT COLUMN: Sticky Live Quote Summary Card -->
+          <aside class="quote-summary-col" aria-label="Live Quote Summary">
+            <div class="summary-card">
+              <div class="summary-top">
+                <p class="summary-label">Estimated Total</p>
+                <p class="summary-price" id="summary-total" aria-live="polite" aria-atomic="true">$0</p>
+                <p class="summary-time" id="summary-duration">Est. duration: ~1.5 hrs</p>
+              </div>
+
+              <ul class="summary-breakdown" id="summary-breakdown" role="list"></ul>
+
+              <div class="summary-actions">
+                <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-quote-btn">
+                  Request This Quote
+                </button>
+
+                <a href="#" class="btn btn-outline btn-block" id="sms-quote-link">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                  </svg>
+                  Text Us This Quote (Mobile)
+                </a>
+
+                <button type="button" class="btn btn-ghost-dark btn-block" id="copy-quote-btn">
+                  Copy Quote Summary
+                </button>
+              </div>
+
+              <p class="summary-reassurance">
+                No payment due today. We'll text back fast to confirm your exact time slot.
+              </p>
+
+              <!-- Inline submission feedback status region -->
+              <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+            </div>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. HOW IT WORKS (Honest 3-step process — always shown)
+         =================================================================== -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Simple 3-Step Process</p>
+          <h2 id="process-heading">How Mobile Detailing Works</h2>
+        </div>
+
+        <ol class="process-grid" id="process-grid" role="list"></ol>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6B. VERIFIED CUSTOMER REVIEWS (Hidden unless real reviews exist in config.js)
+         =================================================================== -->
+    <section id="reviews" class="section section-tinted" hidden>
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Verified Google Reviews</p>
+          <h2 id="reviews-heading">Trusted By Neighbors Across Town</h2>
+        </div>
+
+        <div class="reviews-grid" id="reviews-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. FAQ ACCORDION (Native <details> + <summary>)
+         =================================================================== -->
+    <section id="faq" class="section section-tinted" aria-labelledby="faq-heading">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <p class="eyebrow">Questions?</p>
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="accordion" id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       8. FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand" id="footer-brand-name">Business Name</p>
+        <p class="footer-note" id="footer-note"></p>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Service Areas</h2>
+        <p class="footer-areas" id="footer-areas"></p>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Contact &amp; Hours</h2>
+        <ul class="footer-links" role="list">
+          <li><a href="#" id="footer-phone"></a></li>
+          <li><a href="#" id="footer-email"></a></li>
+          <li id="footer-instagram-item" hidden><a href="#" id="footer-instagram" target="_blank" rel="noopener noreferrer"></a></li>
+          <li id="footer-hours"></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year"></span> <span id="footer-copyright-name"></span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       9. STICKY MOBILE BAR (Shown only on phones for 1-tap call or quote)
+       ===================================================================== -->
+  <div class="mobile-sticky-bar">
+    <a href="#" id="mobile-call-btn" class="btn btn-outline btn-sm">Call / Text</a>
+    <a href="#quote" class="btn btn-primary btn-sm" id="mobile-quote-btn">Instant Quote</a>
+  </div>
+
+  <!-- =====================================================================
+       10. NATIVE <dialog> CONFIRMATION MODAL
+       ===================================================================== -->
+  <dialog id="quote-dialog" class="quote-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-body">
+      <form method="dialog" class="dialog-close-form">
+        <button type="submit" value="close" class="dialog-close-btn" aria-label="Close confirmation dialog">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </form>
+
+      <div class="dialog-icon" aria-hidden="true">✓</div>
+      <h2 id="dialog-title">Quote Request Received!</h2>
+      <p id="dialog-message" class="dialog-message"></p>
+      <div class="dialog-recap" id="dialog-recap"></div>
+
+      <form method="dialog" class="dialog-actions">
+        <a href="#" id="dialog-sms-link" class="btn btn-outline">Also Send via Text</a>
+        <button type="submit" value="close" class="btn btn-primary">Done</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- JS Layer: load config.js FIRST (the data), then app.js (the engine) -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
