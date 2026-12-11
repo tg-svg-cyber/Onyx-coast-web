@@ -1936,3 +1936,71 @@ a {
     border: 2px solid ButtonText;
   }
 }
+
+/* ============================================================================
+ *  13. LEGAL PAGES (terms.html & privacy.html)
+ * ============================================================================ */
+.legal-main {
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3.5rem, 7vw, 5rem);
+  background: var(--bg-tinted);
+  min-height: 75vh;
+}
+
+.legal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.legal-card h1 {
+  font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+  margin-bottom: 0.5rem;
+}
+
+.legal-meta {
+  color: var(--ink-subtle);
+  font-size: 0.9rem;
+  margin: 0 0 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.legal-card h2 {
+  font-size: 1.15rem;
+  margin: 1.85rem 0 0.65rem;
+}
+
+.legal-card p,
+.legal-card li {
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.legal-card ul {
+  padding-left: 1.25rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.legal-card li + li {
+  margin-top: 0.5rem;
+}
+
+.legal-card a {
+  color: var(--brand-text);
+  font-weight: 600;
+}
+
+.legal-back {
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-bottom a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
