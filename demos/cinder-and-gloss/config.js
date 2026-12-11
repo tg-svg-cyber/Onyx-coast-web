@@ -21,7 +21,7 @@ window.SITE_CONFIG = {
     badge: "Concept Demo",
     text: "Example website built by Onyx Coast Web to showcase our design & instant quote tools — not an active business.",
     linkLabel: "Built by Onyx Coast Web →",
-    linkUrl: "https://tg-svg-cyber.github.io/Onyx-coast-web/",
+    linkUrl: "https://onyxcoastweb.com/",
   },
 
   // --- 1. BUSINESS IDENTITY & CONTACT ---
