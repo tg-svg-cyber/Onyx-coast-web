@@ -31,6 +31,22 @@
     return `~${hours} hrs`;
   };
 
+  // --- 0. OPTIONAL CONCEPT DEMO DISCLAIMER BANNER ---
+  const demoBar = document.getElementById("demo-disclaimer-bar");
+  if (demoBar && cfg.demoBanner && cfg.demoBanner.enabled) {
+    document.getElementById("demo-disclaimer-badge").textContent = cfg.demoBanner.badge || "Concept Demo";
+    document.getElementById("demo-disclaimer-text").textContent = cfg.demoBanner.text || "";
+    const demoLink = document.getElementById("demo-disclaimer-link");
+    if (cfg.demoBanner.linkLabel && cfg.demoBanner.linkUrl) {
+      demoLink.textContent = cfg.demoBanner.linkLabel;
+      demoLink.href = cfg.demoBanner.linkUrl;
+      demoLink.hidden = false;
+    } else {
+      demoLink.hidden = true;
+    }
+    demoBar.hidden = false;
+  }
+
   // --- 1. APPLY THEME CSS VARIABLES & PAGE METADATA ---
   const root = document.documentElement;
   if (cfg.theme) {

@@ -249,6 +249,59 @@ a {
 }
 
 /* ============================================================================
+ *  0. OPTIONAL CONCEPT DEMO DISCLAIMER BANNER
+ * ============================================================================ */
+.demo-disclaimer-bar {
+  background: #0d1b2a;
+  border-bottom: 1px solid #1e3a5f;
+  color: #e2e8f0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  padding-block: 0.6rem;
+}
+
+.demo-disclaimer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.demo-disclaimer-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.demo-disclaimer-badge {
+  display: inline-block;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(96, 165, 250, 0.18);
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  color: #93c5fd;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.demo-disclaimer-link {
+  color: #93c5fd;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.demo-disclaimer-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* ============================================================================
  *  1. HEADER & NAV
  * ============================================================================ */
 .site-header {

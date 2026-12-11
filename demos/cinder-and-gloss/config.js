@@ -15,6 +15,15 @@
  */
 
 window.SITE_CONFIG = {
+  // --- 0. DEMO DISCLAIMER BANNER (Set enabled: false when launching for a real paying client!) ---
+  demoBanner: {
+    enabled: true,
+    badge: "Concept Demo",
+    text: "Example website built by Onyx Coast Web to showcase our design & instant quote tools — not an active business.",
+    linkLabel: "Built by Onyx Coast Web →",
+    linkUrl: "https://tg-svg-cyber.github.io/Onyx-coast-web/",
+  },
+
   // --- 1. BUSINESS IDENTITY & CONTACT ---
   businessName: "Cinder & Gloss Mobile Detailing",
   shortName: "Cinder & Gloss",
