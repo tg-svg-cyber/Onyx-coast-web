@@ -7,6 +7,8 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#090b10">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'">
 
   <title>Instant Quote &amp; Booking</title>
   <meta name="description" content="Get an instant quote and book your appointment online in 30 seconds.">
@@ -165,7 +167,7 @@
           novalidate
         >
           <!-- Hidden spam honeypot (ignored by real users & screen readers) -->
-          <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" aria-hidden="true">
+          <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" aria-hidden="true" autocomplete="off">
 
           <!-- LEFT COLUMN: Interactive Calculator Steps -->
           <div class="quote-steps">
@@ -219,6 +221,7 @@
                     id="customer-phone"
                     name="phone"
                     required
+                    maxlength="40"
                     inputmode="tel"
                     autocomplete="tel"
                     pattern=".*(\d.*){10,}"
@@ -238,6 +241,7 @@
                     type="email"
                     id="customer-email"
                     name="email"
+                    maxlength="254"
                     inputmode="email"
                     autocomplete="email"
                     autocorrect="off"
@@ -259,6 +263,7 @@
                     id="customer-address"
                     name="address"
                     required
+                    maxlength="180"
                     autocomplete="street-address"
                     enterkeyhint="next"
                     placeholder="123 Oak Ridge Dr or ZIP"
@@ -275,6 +280,7 @@
                     id="customer-notes"
                     name="notes"
                     rows="3"
+                    maxlength="1500"
                     enterkeyhint="done"
                     placeholder="e.g. 2021 Honda CR-V, Thursday morning works best..."
                   ></textarea>

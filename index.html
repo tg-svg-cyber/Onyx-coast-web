@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'">
 
   <title>Onyx Coast Web | Custom Websites for Local Businesses</title>
   <meta name="description" content="Fast, custom mobile-first websites and interactive quote tools built around your local business in Palm Beach County. $250 walk-away or $150 + $45/mo managed.">
@@ -387,7 +389,7 @@
             novalidate
           >
             <!-- Honeypot spam trap -->
-            <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" aria-hidden="true">
+            <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" aria-hidden="true" autocomplete="off">
 
             <!-- Interest / Plan Selector (4 exclusive choices -> native radios) -->
             <fieldset class="plan-fieldset">
@@ -494,6 +496,7 @@
                     id="client-email"
                     name="email"
                     required
+                    maxlength="254"
                     inputmode="email"
                     autocomplete="email"
                     autocorrect="off"
@@ -514,6 +517,7 @@
                     type="text"
                     id="client-phone"
                     name="phone_or_ig"
+                    maxlength="80"
                     autocomplete="tel"
                     enterkeyhint="next"
                     placeholder="(561) 555-0190 or @yourshop"
@@ -526,6 +530,7 @@
                     type="text"
                     id="client-city"
                     name="city"
+                    maxlength="100"
                     autocomplete="address-level2"
                     enterkeyhint="next"
                     placeholder="West Palm Beach, FL"
@@ -541,6 +546,7 @@
                     rows="4"
                     required
                     minlength="10"
+                    maxlength="2000"
                     enterkeyhint="done"
                     aria-describedby="notes-hint"
                     placeholder="e.g. We're a local car parts & accessories shop—want a clean dark site showing our top categories, shop hours, and a quick form where customers ask if a part is in stock..."

@@ -23,6 +23,23 @@
     return el;
   };
 
+  // Safe URL sanitizer for config-driven links (blocks javascript:/data: protocols)
+  const safeHref = (rawUrl, fallback = "#") => {
+    if (typeof rawUrl !== "string") return fallback;
+    const trimmed = rawUrl.trim();
+    if (!trimmed || trimmed.startsWith("//")) return fallback;
+    if (trimmed.startsWith("#")) return trimmed;
+    try {
+      const parsed = new URL(trimmed, window.location.href);
+      if (["https:", "http:", "mailto:", "tel:", "sms:"].includes(parsed.protocol)) {
+        return trimmed;
+      }
+    } catch {
+      return fallback;
+    }
+    return fallback;
+  };
+
   const formatMoney = (amount) => `$${Number(amount).toLocaleString("en-US")}`;
 
   const formatDuration = (minutes) => {
@@ -39,7 +56,7 @@
     const demoLink = document.getElementById("demo-disclaimer-link");
     if (cfg.demoBanner.linkLabel && cfg.demoBanner.linkUrl) {
       demoLink.textContent = cfg.demoBanner.linkLabel;
-      demoLink.href = cfg.demoBanner.linkUrl;
+      demoLink.href = safeHref(cfg.demoBanner.linkUrl);
       demoLink.hidden = false;
     } else {
       demoLink.hidden = true;
@@ -121,26 +138,47 @@
     const igItem = document.getElementById("footer-instagram-item");
     const igLink = document.getElementById("footer-instagram");
     igLink.textContent = `Instagram: ${cfg.instagramHandle}`;
-    igLink.href = cfg.instagramUrl;
+    igLink.href = safeHref(cfg.instagramUrl);
     igItem.hidden = false;
   }
   document.getElementById("footer-hours").textContent = cfg.hours;
   document.getElementById("footer-year").textContent = new Date().getFullYear();
   document.getElementById("footer-copyright-name").textContent = cfg.businessName;
 
-  // --- 3. RENDER TRUST BAR ---
-  const trustIcons = {
-    shield: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
-    sparkles: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>',
-    clock: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
-    star: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  // --- 3. RENDER TRUST BAR (pure DOM SVG creation — zero innerHTML sinks) ---
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const TRUST_ICON_SHAPES = {
+    shield: [["path", { d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" }]],
+    sparkles: [["path", { d: "M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" }]],
+    clock: [
+      ["circle", { cx: "12", cy: "12", r: "10" }],
+      ["path", { d: "M12 6v6l4 2" }],
+    ],
+    star: [["polygon", { points: "12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" }]],
+  };
+
+  const createTrustIconSvg = (name) => {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "icon");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("aria-hidden", "true");
+    const shapes = TRUST_ICON_SHAPES[name] || TRUST_ICON_SHAPES.star;
+    shapes.forEach(([tag, attrs]) => {
+      const node = document.createElementNS(SVG_NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+      svg.append(node);
+    });
+    return svg;
   };
 
   const trustGrid = document.getElementById("trust-grid");
   cfg.trustPoints.forEach((item) => {
     const li = createEl("li", "trust-item");
     const iconBox = createEl("div", "trust-icon");
-    iconBox.innerHTML = trustIcons[item.icon] || trustIcons.star;
+    iconBox.append(createTrustIconSvg(item.icon));
     const textWrap = createEl("div");
     textWrap.append(
       createEl("p", "trust-title", item.title),
@@ -364,6 +402,8 @@
 
   const wireSmsLink = (linkEl) => {
     if (!linkEl) return;
+    const originalNodes = [...linkEl.childNodes].map((node) => node.cloneNode(true));
+    let restoreTimer = null;
     linkEl.addEventListener("click", async (e) => {
       if (isMobileDevice()) return; // Phones handle sms: natively!
       e.preventDefault();
@@ -371,15 +411,15 @@
       const nameVal = document.getElementById("customer-name").value.trim();
       const addrVal = document.getElementById("customer-address").value.trim();
       const text = buildQuoteMessage(state, nameVal, addrVal);
-      const originalHtml = linkEl.innerHTML;
+      if (restoreTimer) clearTimeout(restoreTimer);
       try {
         await navigator.clipboard.writeText(text);
         linkEl.textContent = `✓ Quote Copied — Text to ${cfg.phoneDisplay}`;
       } catch {
         linkEl.textContent = `Text ${cfg.phoneDisplay} from your phone`;
       }
-      setTimeout(() => {
-        linkEl.innerHTML = originalHtml;
+      restoreTimer = setTimeout(() => {
+        linkEl.replaceChildren(...originalNodes.map((node) => node.cloneNode(true)));
       }, 3200);
     });
   };
@@ -546,12 +586,25 @@
       return;
     }
 
+    const botcheckInput = form.querySelector('input[name="botcheck"]');
+    const isBot = Boolean(botcheckInput && botcheckInput.checked);
+
     const state = getQuoteState();
     const customerName = document.getElementById("customer-name").value.trim();
     const customerPhone = document.getElementById("customer-phone").value.trim();
     const customerEmail = document.getElementById("customer-email").value.trim();
     const customerAddress = document.getElementById("customer-address").value.trim();
     const customerNotes = document.getElementById("customer-notes").value.trim();
+
+    // Silently discard automated honeypot submissions without calling Web3Forms
+    if (isBot) {
+      dialogMsg.textContent = `Thanks, ${customerName}! Your quote request has been received.`;
+      dialogRecap.textContent = "";
+      dialog.showModal();
+      form.reset();
+      updateQuote();
+      return;
+    }
 
     const addonLabels = state.addons.length
       ? state.addons.map((a) => `${a.label} (+${formatMoney(a.price)})`).join(", ")
@@ -589,6 +642,7 @@
     try {
       const payload = {
         access_key: cfg.web3formsKey,
+        botcheck: isBot,
         subject: `New ${formatMoney(state.total)} Quote Request — ${customerName}`,
         from_name: cfg.businessName,
         name: customerName,

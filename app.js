@@ -18,16 +18,74 @@
     return el;
   };
 
-  // Crisp inline SVG icons (decorative -> aria-hidden="true")
-  const ICONS = {
-    sparkles: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>',
-    scissors: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>',
-    wrench: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
-    layers: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
-    refresh: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>',
-    shield: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
-    globe: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
-    unlock: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>',
+  // Safe URL sanitizer for config-driven links (blocks javascript:/data: protocols)
+  const safeHref = (rawUrl, fallback = "#") => {
+    if (typeof rawUrl !== "string") return fallback;
+    const trimmed = rawUrl.trim();
+    if (!trimmed || trimmed.startsWith("//")) return fallback;
+    if (trimmed.startsWith("#")) return trimmed;
+    try {
+      const parsed = new URL(trimmed, window.location.href);
+      if (["https:", "http:", "mailto:", "tel:", "sms:"].includes(parsed.protocol)) {
+        return trimmed;
+      }
+    } catch {
+      return fallback;
+    }
+    return fallback;
+  };
+
+  // Pure DOM SVG icon builder (zero innerHTML sinks -> Trusted Types compatible)
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const ICON_SHAPES = {
+    sparkles: [["path", { d: "M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" }]],
+    scissors: [
+      ["circle", { cx: "6", cy: "6", r: "3" }],
+      ["circle", { cx: "6", cy: "18", r: "3" }],
+      ["line", { x1: "20", y1: "4", x2: "8.12", y2: "15.88" }],
+      ["line", { x1: "14.47", y1: "14.48", x2: "20", y2: "20" }],
+      ["line", { x1: "8.12", y1: "8.12", x2: "12", y2: "12" }],
+    ],
+    wrench: [["path", { d: "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" }]],
+    layers: [
+      ["polygon", { points: "12 2 2 7 12 12 22 7 12 2" }],
+      ["polyline", { points: "2 17 12 22 22 17" }],
+      ["polyline", { points: "2 12 12 17 22 12" }],
+    ],
+    refresh: [
+      ["polyline", { points: "23 4 23 10 17 10" }],
+      ["path", { d: "M20.49 15a9 9 0 1 1-2.12-9.36L23 10" }],
+    ],
+    shield: [
+      ["path", { d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" }],
+      ["path", { d: "M9 12l2 2 4-4" }],
+    ],
+    globe: [
+      ["circle", { cx: "12", cy: "12", r: "10" }],
+      ["line", { x1: "2", y1: "12", x2: "22", y2: "12" }],
+      ["path", { d: "M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" }],
+    ],
+    unlock: [
+      ["rect", { x: "3", y: "11", width: "18", height: "11", rx: "2", ry: "2" }],
+      ["path", { d: "M7 11V7a5 5 0 0 1 9.9-1" }],
+    ],
+  };
+
+  const createIconSvg = (name, fallbackName = "sparkles") => {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "icon");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("aria-hidden", "true");
+    const shapes = ICON_SHAPES[name] || ICON_SHAPES[fallbackName] || ICON_SHAPES.sparkles;
+    shapes.forEach(([tag, attrs]) => {
+      const node = document.createElementNS(SVG_NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+      svg.append(node);
+    });
+    return svg;
   };
 
   // --- 1. THEME TOKENS & METADATA ---
@@ -77,11 +135,12 @@
   const directIgBtn = document.getElementById("direct-ig-btn");
   const footerIgLink = document.getElementById("footer-ig-link");
   if (cfg.instagramHandle && cfg.instagramUrl) {
+    const safeIgUrl = safeHref(cfg.instagramUrl);
     igLink.textContent = cfg.instagramHandle;
-    igLink.href = cfg.instagramUrl;
-    directIgBtn.href = cfg.instagramUrl;
+    igLink.href = safeIgUrl;
+    directIgBtn.href = safeIgUrl;
     footerIgLink.textContent = `Instagram (${cfg.instagramHandle})`;
-    footerIgLink.href = cfg.instagramUrl;
+    footerIgLink.href = safeIgUrl;
   } else {
     document.getElementById("contact-ig-row").hidden = true;
     directIgBtn.hidden = true;
@@ -206,7 +265,7 @@
 
     const topRow = createEl("div", "card-top-row");
     const badge = createEl("div", "icon-badge");
-    badge.innerHTML = ICONS[ind.icon] || ICONS.sparkles;
+    badge.append(createIconSvg(ind.icon, "sparkles"));
     topRow.append(badge, createEl("span", "industry-tag", ind.tag));
 
     card.append(topRow, createEl("h3", "", ind.title), createEl("p", "", ind.description));
@@ -247,9 +306,10 @@
   const mockDetailingLink = document.getElementById("mock-detailing-demo-link");
   const demoLinkNote = document.getElementById("demo-link-note");
   if (cfg.cinderDemoUrl && cfg.cinderDemoUrl !== "#") {
-    demoLiveLink.href = cfg.cinderDemoUrl;
-    if (demoImgLink) demoImgLink.href = cfg.cinderDemoUrl;
-    if (mockDetailingLink) mockDetailingLink.href = cfg.cinderDemoUrl;
+    const safeDemoUrl = safeHref(cfg.cinderDemoUrl);
+    demoLiveLink.href = safeDemoUrl;
+    if (demoImgLink) demoImgLink.href = safeDemoUrl;
+    if (mockDetailingLink) mockDetailingLink.href = safeDemoUrl;
   } else {
     demoLiveLink.href = "#request";
     demoLiveLink.removeAttribute("target");
@@ -321,7 +381,7 @@
   (cfg.retentionPillars || []).forEach((item) => {
     const card = createEl("article", "retention-card reveal");
     const iconBox = createEl("div", "icon-badge");
-    iconBox.innerHTML = ICONS[item.icon] || ICONS.shield;
+    iconBox.append(createIconSvg(item.icon, "shield"));
     const textWrap = createEl("div");
     textWrap.append(createEl("h3", "", item.title), createEl("p", "", item.detail));
     card.append(iconBox, textWrap);
@@ -462,6 +522,9 @@
       return;
     }
 
+    const botcheckInput = form.querySelector('input[name="botcheck"]');
+    const isBot = Boolean(botcheckInput && botcheckInput.checked);
+
     const selectedPlan = document.querySelector('input[name="planChoice"]:checked')?.value || "Free Demo Preview First";
     const name = document.getElementById("client-name").value.trim();
     const businessName = document.getElementById("business-name").value.trim();
@@ -470,6 +533,17 @@
     const phoneOrIg = document.getElementById("client-phone").value.trim() || "Not provided";
     const city = document.getElementById("client-city").value.trim() || "Not provided";
     const notes = document.getElementById("project-notes").value.trim();
+
+    // Silently discard automated honeypot submissions without calling Web3Forms
+    if (isBot) {
+      dialogTitle.textContent = "Project Request Sent!";
+      dialogMsg.textContent = `Thanks, ${name}! Your request has been received.`;
+      dialogRecap.textContent = "";
+      dialogMailtoLink.hidden = true;
+      dialog.showModal();
+      form.reset();
+      return;
+    }
 
     const recapText = [
       `Plan Interest: ${selectedPlan}`,
@@ -502,6 +576,7 @@
     try {
       const payload = {
         access_key: cfg.web3formsKey,
+        botcheck: isBot,
         subject: `New Studio Lead: ${businessName} (${selectedPlan})`,
         from_name: cfg.studioName,
         replyto: email,
