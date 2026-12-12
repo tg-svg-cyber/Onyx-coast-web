@@ -121,6 +121,15 @@
 
   document.getElementById("founder-bio").textContent = cfg.founderBio;
   document.getElementById("founder-name").textContent = `${cfg.founderName} (${cfg.founderRole})`;
+  const founderCapacityEl = document.getElementById("founder-capacity");
+  if (founderCapacityEl && cfg.capacityDisplay) founderCapacityEl.textContent = cfg.capacityDisplay;
+  const availabilityNoteEl = document.getElementById("availability-note");
+  const availabilityBannerEl = document.getElementById("availability-banner");
+  if (availabilityNoteEl && cfg.availabilityNote) {
+    availabilityNoteEl.textContent = cfg.availabilityNote;
+  } else if (availabilityBannerEl) {
+    availabilityBannerEl.hidden = true;
+  }
   document.getElementById("founder-location").textContent = cfg.location;
   document.getElementById("contact-response-time").textContent = cfg.responseTime;
 
@@ -563,7 +572,7 @@
 
     if (!cfg.web3formsKey || cfg.web3formsKey === "DEMO_MODE") {
       dialogTitle.textContent = "Almost Sent — Tap Email Below!";
-      dialogMsg.textContent = `Your request summary is ready for ${cfg.founderName}. Tap "Send via Email App" below to send it directly to ${cfg.email}—we usually reply within 24 hours.`;
+      dialogMsg.textContent = `Your request summary is ready for ${cfg.founderName}. Tap "Send via Email App" below to send it directly to ${cfg.email}—I usually reply within 24 hours.`;
       dialogMailtoLink.hidden = false;
       dialog.showModal();
       return;
@@ -604,7 +613,7 @@
       dialog.showModal();
       form.reset();
     } catch {
-      formStatus.textContent = `Could not send automatically—email ${cfg.email} directly or DM us on Instagram!`;
+      formStatus.textContent = `Could not send automatically—email ${cfg.email} directly or DM me on Instagram!`;
       formStatus.classList.add("is-error");
     } finally {
       submitBtn.disabled = false;

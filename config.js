@@ -13,12 +13,15 @@
  */
 
 window.STUDIO_CONFIG = {
-  // --- 1. STUDIO IDENTITY & FOUNDER INFO ---
+  // --- 1. STUDIO IDENTITY, FOUNDER INFO & AVAILABILITY ---
   studioName: "Onyx Coast Web",
   founderName: "Gavin T.",
-  founderRole: "Founder & Web Builder",
+  founderRole: "Founder & Solo Web Builder",
   location: "West Palm Beach & Palm Beach County, FL",
-  tagline: "Custom Mobile-First Websites & Quote Tools Built Around Your Business",
+  tagline: "Custom Mobile-First Websites & Quote Tools Built Directly By Me Around Your Business",
+  capacityDisplay: "3–4 active builds at a time",
+  availabilityNote:
+    "Solo-run studio: I intentionally cap active new builds at 3–4 at a time so every business gets direct, 1-on-1 focus. If spots are full, I'll let you know my next open week right away.",
 
   // --- 2. DIRECT CONTACT & SOCIAL ---
   email: "OnyxCoastWeb.FL@gmail.com",
@@ -45,17 +48,17 @@ window.STUDIO_CONFIG = {
 
   // --- 6. HERO SECTION ---
   hero: {
-    badge: "Palm Beach County • Fast Custom Websites Without Agency Prices",
+    badge: "Palm Beach County • Solo Builder • Taking 3–4 Active Builds",
     headlineLead: "Websites Built Around How",
     headlineAccent: "Your Business Actually Works.",
     subheadline:
-      "Whether you run a barbershop, auto parts shop, mobile detailing crew, lawn service, or local brand—we build fast, mobile-first websites and interactive quote tools that turn local visitors into booked jobs.",
+      "Whether you run a barbershop, auto parts shop, mobile detailing crew, lawn service, or local brand—I personally design and build fast, mobile-first websites and interactive quote tools that turn local visitors into booked jobs. No agency handoffs, just direct 1-on-1 work with the founder.",
     primaryCta: "Request a Free Demo",
-    secondaryCta: "See What We Build",
+    secondaryCta: "See What I Build",
     stats: [
+      { value: "3–4", label: "Active builds at a time" },
       { value: "48–72 hr", label: "Typical update turnaround" },
       { value: "$0", label: "Long-term lock-in contracts" },
-      { value: "100%", label: "Mobile-first & owned by you" },
     ],
   },
 
@@ -77,7 +80,7 @@ window.STUDIO_CONFIG = {
     ],
   },
 
-  // --- 8. VERSATILE INDUSTRIES WE ADAPT TO ---
+  // --- 8. VERSATILE INDUSTRIES I ADAPT TO ---
   industries: [
     {
       icon: "sparkles",
@@ -108,7 +111,7 @@ window.STUDIO_CONFIG = {
       tag: "Custom Mini-Apps",
       title: "Need Something More Custom?",
       description:
-        "Need a client portal, booking tracker, custom estimator, or multi-page site? We adapt the stack to fit your workflow and quote it clearly upfront.",
+        "Need a client portal, booking tracker, custom estimator, or multi-page site? I adapt the stack to fit your workflow and quote it clearly upfront.",
       highlights: ["Tailored interactive calculators", "Client intake & request workflows", "Built around your exact scope"],
     },
   ],
@@ -118,7 +121,7 @@ window.STUDIO_CONFIG = {
     badge: "Live Concept Demo • Credibility Showcase",
     title: "Cinder & Gloss Mobile Detailing",
     subtitle:
-      "A sample build showing our obsidian-black aesthetic, mobile-first layout, and real-time interactive quote calculator. Every client site is custom-adapted to your business name, industry, colors, and services.",
+      "A sample build showing my obsidian-black aesthetic, mobile-first layout, and real-time interactive quote calculator. Every client site is custom-adapted by me around your business name, industry, colors, and services.",
     image: "assets/cinder-preview.jpg",
     imageAlt: "Preview of Cinder & Gloss Mobile Detailing concept website featuring a midnight-blue luxury SUV",
     features: [
@@ -174,7 +177,7 @@ window.STUDIO_CONFIG = {
       price: "$150",
       period: "+ $45/mo",
       note: "$195 today covers setup + Month 1 ($55 less upfront than Walk-Away). Cancel anytime.",
-      summary: "Best for busy owners who want us to handle all the tech, hosting, security, and updates.",
+      summary: "Best for busy owners who want me to handle all the tech, hosting, security, and updates.",
       features: [
         "Everything in the Walk-Away Build",
         "Custom .com domain registration & renewal",
@@ -208,12 +211,12 @@ window.STUDIO_CONFIG = {
     {
       icon: "refresh",
       title: "Fresh Updates Without Lifting a Finger",
-      detail: "Running a holiday special, updating prices, or adding fresh photos? Text or email us and we handle up to 2 updates every month within 48–72 hours.",
+      detail: "Running a holiday special, updating prices, or adding fresh photos? Message or email me directly and I handle up to 2 updates every month within 48–72 hours.",
     },
     {
       icon: "shield",
       title: "Ongoing Security & Health Audits",
-      detail: "Included automatically on top of your monthly edits—we keep SSL/HTTPS active, test your forms, and update your site's structure to current secure standards.",
+      detail: "Included automatically on top of your monthly edits—I keep SSL/HTTPS active, test your forms, and update your site's structure to current secure standards.",
     },
     {
       icon: "globe",
@@ -227,58 +230,63 @@ window.STUDIO_CONFIG = {
     },
   ],
 
-  // --- 12. HOW WORKING WITH US WORKS ---
+  // --- 12. HOW WORKING WITH ME WORKS ---
   processSteps: [
     {
       step: "01",
-      title: "Tell Us About Your Business",
+      title: "Tell Me About Your Business",
       detail:
-        "Fill out the quick form below (or DM us on Instagram) with what you do, your services, and any ideas or colors you like.",
+        "Fill out the quick form below (or DM me on Instagram) with what you do, your services, and any ideas or colors you like.",
     },
     {
       step: "02",
       title: "See a Live Preview First",
       detail:
-        "We put together a real working preview you can tap through on your phone—no guesswork and no obligation before you love how it looks.",
+        "I put together a real working preview you can tap through on your phone—no guesswork and no obligation before you love how it looks.",
     },
     {
       step: "03",
       title: "Launch Fast & Stay In Control",
       detail:
-        "Approve the design, pick Walk-Away ($250) or the Managed Plan ($150 + $45/mo), and we take your site live with fair, cancel-anytime terms.",
+        "Approve the design, pick Walk-Away ($250) or the Managed Plan ($150 + $45/mo), and I take your site live with fair, cancel-anytime terms.",
     },
   ],
 
   // --- 13. ABOUT / FOUNDER CARD ---
   founderBio:
-    "Hi, I'm Gavin T., a local web builder right here in Florida. I started Onyx Coast Web because I wanted to take real initiative, sharpen my skills in web design, and earn hands-on experience in the tech world—while genuinely helping people along the way. Small business owners pour everything into their craft, and you shouldn't have to drain your pockets on massive agency fees just to have a website you're proud to share.",
+    "Hi, I'm Gavin T.—the founder and sole web builder behind Onyx Coast Web right here in Florida. When you reach out, you're working directly with me from first preview to launch—no sales reps, no agency middlemen. I started Onyx Coast Web because I wanted to take real initiative, sharpen my craft in web design, and gain hands-on experience in tech while genuinely helping local small businesses. I intentionally cap active new builds at 3–4 at a time so every owner gets my full attention without draining their pockets on agency fees.",
 
   // --- 14. CLIENT POLICIES & FAQ ---
   faqs: [
     {
+      question: "Are you an agency or a solo builder? How many clients do you take at once?",
+      answer:
+        "Onyx Coast Web is run 100% by me (Gavin T.) right here in Palm Beach County—I'm the founder and sole builder behind every site. You communicate directly with the person designing, coding, and updating your website. To keep quality sharp and replies fast alongside my schedule, I cap active new website builds at 3–4 at a time (while continuing to support live Managed Plan clients). If all build spots are taken, I'll let you know my next open week right away.",
+    },
+    {
       question: "Do you only build websites for car detailers?",
       answer:
-        "Not at all! Cinder & Gloss is simply one live concept demo to show the visual quality and interactivity we build. We adapt every site from scratch around your exact business—barbers, auto parts shops, lawn care, cleaners, trainers, contractors, and local retail.",
+        "Not at all! Cinder & Gloss is simply one live concept demo to show the visual quality and interactivity I build. I adapt every site from scratch around your exact business—barbers, auto parts shops, lawn care, cleaners, trainers, contractors, and local retail.",
     },
     {
       question: "What counts as a 'minor update' & technical upkeep on the $45/mo Managed Plan?",
       answer:
-        "You get up to 2 minor content updates per month (changing prices, updating hours or contact info, swapping photos, or tweaking text) with a 48–72 hour turnaround. On top of that, we automatically handle ongoing site structure & technical upkeep—keeping SSL/HTTPS active, running routine security and functionality audits, fixing broken links or forms, and updating your site's code to current, secure, working web standards. Full redesigns or new pages are quoted separately before any work starts.",
+        "You get up to 2 minor content updates per month (changing prices, updating hours or contact info, swapping photos, or tweaking text) with a 48–72 hour turnaround. On top of that, I automatically handle ongoing site structure & technical upkeep—keeping SSL/HTTPS active, running routine security and functionality audits, fixing broken links or forms, and updating your site's code to current, secure, working web standards. Full redesigns or new pages are quoted separately before any work starts.",
     },
     {
       question: "What if I want to cancel the $45/mo plan later? Do I keep my domain?",
       answer:
-        "Yes—cancel anytime with at least 3 days' notice before your next billing date, with zero cancellation fees. We never hold domains hostage: as long as your account is paid up, we unlock and transfer your .com domain to your own account (following ICANN's standard 60-day new-domain period) and send you a ZIP copy of your site files.",
+        "Yes—cancel anytime with at least 3 days' notice before your next billing date, with zero cancellation fees. I never hold domains hostage: as long as your account is paid up, I unlock and transfer your .com domain to your own account (following ICANN's standard 60-day new-domain period) and send you a ZIP copy of your site files.",
     },
     {
       question: "How does payment work?",
       answer:
-        "For the $250 Walk-Away Build, it's a $125 deposit to customize and $125 upon approval prior to file handoff. For the Managed Plan, it's $195 upfront ($150 setup + Month 1) via Stripe before we register your .com domain, then $45/month automatically. For Custom Sites / Mini-Apps ($350+), we lock in a clear flat quote upfront—50% deposit to start and 50% upon approval (with optional $55/mo managed care). Setup fees are non-refundable once built.",
+        "For the $250 Walk-Away Build, it's a $125 deposit to customize and $125 upon approval prior to file handoff. For the Managed Plan, it's $195 upfront ($150 setup + Month 1) via Stripe before I register your .com domain, then $45/month automatically. For Custom Sites / Mini-Apps ($350+), I lock in a clear flat quote upfront—50% deposit to start and 50% upon approval (with optional $55/mo managed care). Setup fees are non-refundable once built.",
     },
     {
       question: "What do I need to provide to get started?",
       answer:
-        "Just your business name, services/prices, contact info, and any real photos or verified Google reviews you want shown. We never publish fake reviews or unapproved content.",
+        "Just your business name, services/prices, contact info, and any real photos or verified Google reviews you want shown. I never publish fake reviews or unapproved content.",
     },
   ],
 };

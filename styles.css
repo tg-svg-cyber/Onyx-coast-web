@@ -1937,6 +1937,35 @@ a {
   }
 }
 
+/* Solo-builder active capacity notice inside the intake form */
+.availability-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--brand-soft);
+  border: 1px solid rgba(15, 118, 110, 0.22);
+}
+
+.availability-dot {
+  width: 9px;
+  height: 9px;
+  margin-top: 0.42rem;
+  border-radius: 50%;
+  background: var(--brand-text);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
+  flex-shrink: 0;
+}
+
+.availability-banner p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
 /* ============================================================================
  *  13. LEGAL PAGES (terms.html & privacy.html)
  * ============================================================================ */
