@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#090b10">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; object-src 'none'; base-uri 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
 
   <title>Instant Quote &amp; Booking</title>
   <meta name="description" content="Get an instant quote and book your appointment online in 30 seconds.">
@@ -53,7 +53,7 @@
     <div class="container header-inner">
       <a href="#top" class="brand-mark" id="brand-logo">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span id="nav-brand-name">Business Name</span>
+        <span id="nav-brand-name">Cinder &amp; Gloss</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary">
@@ -67,11 +67,11 @@
       </nav>
 
       <div class="header-actions">
-        <a href="#" id="nav-phone-link" class="phone-link">
+        <a href="tel:+15615550194" id="nav-phone-link" class="phone-link">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
           </svg>
-          <span id="nav-phone-text" class="phone-link-text">(555) 000-0000</span>
+          <span id="nav-phone-text" class="phone-link-text">(561) 555-0194</span>
         </a>
         <a href="#quote" class="btn btn-primary btn-sm">Instant Quote</a>
       </div>
@@ -106,7 +106,7 @@
           <a href="#quote" class="btn btn-primary btn-lg" id="hero-primary-cta">
             Get Instant Quote
           </a>
-          <a href="#" class="btn btn-glass btn-lg" id="hero-secondary-cta">
+          <a href="tel:+15615550194" class="btn btn-glass btn-lg" id="hero-secondary-cta">
             Call or Text Now
           </a>
         </div>
@@ -224,7 +224,7 @@
                     maxlength="40"
                     inputmode="tel"
                     autocomplete="tel"
-                    pattern=".*(\d.*){10,}"
+                    pattern="(?:\D*\d){10,}\D*"
                     enterkeyhint="next"
                     placeholder="(561) 555-0148"
                     aria-describedby="phone-hint"
@@ -305,7 +305,7 @@
                   Request This Quote
                 </button>
 
-                <a href="#" class="btn btn-outline btn-block" id="sms-quote-link">
+                <a href="sms:+15615550194" class="btn btn-outline btn-block" id="sms-quote-link">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                   </svg>
@@ -378,7 +378,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <p class="footer-brand" id="footer-brand-name">Business Name</p>
+        <p class="footer-brand" id="footer-brand-name">Cinder &amp; Gloss Mobile Detailing</p>
         <p class="footer-note" id="footer-note"></p>
       </div>
 
@@ -390,16 +390,16 @@
       <div>
         <h2 class="footer-heading">Contact &amp; Hours</h2>
         <ul class="footer-links" role="list">
-          <li><a href="#" id="footer-phone"></a></li>
-          <li><a href="#" id="footer-email"></a></li>
-          <li id="footer-instagram-item" hidden><a href="#" id="footer-instagram" target="_blank" rel="noopener noreferrer"></a></li>
+          <li><a href="tel:+15615550194" id="footer-phone">(561) 555-0194</a></li>
+          <li><a href="mailto:quotes@cinderandgloss.example" id="footer-email">quotes@cinderandgloss.example</a></li>
+          <li id="footer-instagram-item" hidden><a href="https://instagram.com" id="footer-instagram" target="_blank" rel="noopener noreferrer">Instagram</a></li>
           <li id="footer-hours"></li>
         </ul>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <p>&copy; <span id="footer-year"></span> <span id="footer-copyright-name"></span>. All rights reserved.</p>
+      <p>&copy; <span id="footer-year"></span> <span id="footer-copyright-name">Cinder &amp; Gloss Mobile Detailing</span>. All rights reserved.</p>
     </div>
   </footer>
 
@@ -407,7 +407,7 @@
        9. STICKY MOBILE BAR (Shown only on phones for 1-tap call or quote)
        ===================================================================== -->
   <div class="mobile-sticky-bar">
-    <a href="#" id="mobile-call-btn" class="btn btn-outline btn-sm">Call / Text</a>
+    <a href="tel:+15615550194" id="mobile-call-btn" class="btn btn-outline btn-sm">Call / Text</a>
     <a href="#quote" class="btn btn-primary btn-sm" id="mobile-quote-btn">Instant Quote</a>
   </div>
 
@@ -428,14 +428,14 @@
       <div class="dialog-recap" id="dialog-recap"></div>
 
       <form method="dialog" class="dialog-actions">
-        <a href="#" id="dialog-sms-link" class="btn btn-outline">Also Send via Text</a>
+        <a href="sms:+15615550194" id="dialog-sms-link" class="btn btn-outline">Also Send via Text</a>
         <button type="submit" value="close" class="btn btn-primary">Done</button>
       </form>
     </div>
   </dialog>
 
   <!-- JS Layer: load config.js FIRST (the data), then app.js (the engine) -->
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
