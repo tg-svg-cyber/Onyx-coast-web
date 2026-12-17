@@ -678,8 +678,20 @@
       return;
     }
 
-    const botcheckInput = form.querySelector('input[name="botcheck"]');
-    const isBot = Boolean(botcheckInput && botcheckInput.checked);
+    const getBotcheckValue = (formEl) => {
+      const el = formEl.querySelector('[name="botcheck"]');
+      if (!el) return false;
+      if (el.type === "checkbox" || el.type === "radio") {
+        if (el.checked) return true;
+        const defaultAttr = el.getAttribute("value") ?? "on";
+        const rawVal = String(el.value ?? "").trim();
+        return rawVal !== "" && rawVal !== defaultAttr ? cleanSingleLine(rawVal, 80) : false;
+      }
+      const textVal = cleanSingleLine(el.value, 80);
+      return textVal ? textVal : false;
+    };
+
+    const botcheck = getBotcheckValue(form);
 
     const state = getQuoteState();
     const customerName = cleanSingleLine(document.getElementById("customer-name")?.value, 100);
@@ -687,16 +699,6 @@
     const customerEmail = cleanSingleLine(document.getElementById("customer-email")?.value, 254).replace(/\s+/g, "");
     const customerAddress = cleanSingleLine(document.getElementById("customer-address")?.value, 180);
     const customerNotes = cleanMultiline(document.getElementById("customer-notes")?.value, 1500);
-
-    // Silently discard automated honeypot submissions without calling Web3Forms
-    if (isBot) {
-      if (dialogMsg) dialogMsg.textContent = `Thanks, ${customerName}! Your quote request has been received.`;
-      if (dialogRecap) dialogRecap.textContent = "";
-      openModalSafely(dialog);
-      form.reset();
-      updateQuote();
-      return;
-    }
 
     const addonLabels = state.addons.length
       ? state.addons.map((a) => `${a.label} (+${formatMoney(a.price)})`).join(", ")
@@ -724,6 +726,11 @@
 
     // DEMO_MODE lets you pitch & demo live sites with zero backend setup
     if (!cfg.web3formsKey || cfg.web3formsKey === "DEMO_MODE") {
+      if (botcheck) {
+        form.reset();
+        updateQuote();
+        return;
+      }
       openSuccessDialog(true);
       return;
     }
@@ -748,7 +755,7 @@
     try {
       const payload = {
         access_key: cfg.web3formsKey,
-        botcheck: isBot,
+        botcheck,
         subject: `New ${formatMoney(state.total)} Quote Request — ${customerName}`,
         from_name: cleanSingleLine(cfg.businessName, 100),
         name: customerName,
@@ -774,6 +781,7 @@
       });
 
       const data = await res.json().catch(() => null);
+      if (botcheck) lastSubmitAt = Date.now();
       if (!res.ok || !data?.success) {
         throw new Error(data?.message || "Submission failed");
       }
