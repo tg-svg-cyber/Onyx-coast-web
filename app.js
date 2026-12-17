@@ -621,8 +621,20 @@
       return;
     }
 
-    const botcheckInput = form.querySelector('input[name="botcheck"]');
-    const isBot = Boolean(botcheckInput && botcheckInput.checked);
+    const getBotcheckValue = (formEl) => {
+      const el = formEl.querySelector('[name="botcheck"]');
+      if (!el) return false;
+      if (el.type === "checkbox" || el.type === "radio") {
+        if (el.checked) return true;
+        const defaultAttr = el.getAttribute("value") ?? "on";
+        const rawVal = String(el.value ?? "").trim();
+        return rawVal !== "" && rawVal !== defaultAttr ? cleanSingleLine(rawVal, 80) : false;
+      }
+      const textVal = cleanSingleLine(el.value, 80);
+      return textVal ? textVal : false;
+    };
+
+    const botcheck = getBotcheckValue(form);
 
     const selectedPlan = cleanSingleLine(
       document.querySelector('input[name="planChoice"]:checked')?.value || "Free Demo Preview First",
@@ -635,17 +647,6 @@
     const phoneOrIg = cleanSingleLine(document.getElementById("client-phone")?.value, 80) || "Not provided";
     const city = cleanSingleLine(document.getElementById("client-city")?.value, 100) || "Not provided";
     const notes = cleanMultiline(document.getElementById("project-notes")?.value, 2000);
-
-    // Silently discard automated honeypot submissions without calling Web3Forms
-    if (isBot) {
-      if (dialogTitle) dialogTitle.textContent = "Project Request Sent!";
-      if (dialogMsg) dialogMsg.textContent = `Thanks, ${name}! Your request has been received.`;
-      if (dialogRecap) dialogRecap.textContent = "";
-      if (dialogMailtoLink) dialogMailtoLink.hidden = true;
-      openModalSafely(dialog);
-      form.reset();
-      return;
-    }
 
     const recapText = [
       `Plan Interest: ${selectedPlan}`,
@@ -668,6 +669,10 @@
     if (dialogMailtoLink) dialogMailtoLink.href = mailtoHref;
 
     if (!cfg.web3formsKey || cfg.web3formsKey === "DEMO_MODE") {
+      if (botcheck) {
+        form.reset();
+        return;
+      }
       if (dialogTitle) dialogTitle.textContent = "Almost Sent — Tap Email Below!";
       if (dialogMsg) {
         dialogMsg.textContent = `Your request summary is ready for ${cfg.founderName}. Tap "Send via Email App" below to send it directly to ${studioEmail}—I usually reply within 24 hours.`;
@@ -696,7 +701,7 @@
     try {
       const payload = {
         access_key: cfg.web3formsKey,
-        botcheck: isBot,
+        botcheck,
         subject: `New Studio Lead: ${businessName} (${selectedPlan})`,
         from_name: cleanSingleLine(cfg.studioName, 100),
         replyto: email,
@@ -720,6 +725,7 @@
         body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => null);
+      if (botcheck) lastSubmitAt = Date.now();
       if (!res.ok || !data?.success) throw new Error(data?.message || "Submit failed");
 
       lastSubmitAt = Date.now();
