@@ -46,7 +46,7 @@ const STUDIO_CONFIG_DATA = {
 
   // --- 5. LIVE CREDIBILITY DEMO URL ---
   // Works automatically right here & on GitHub Pages (or swap in your standalone repo URL anytime!)
-  cinderDemoUrl: "demos/cinder-and-gloss/index.html",
+  cinderDemoUrl: "demos/cinder-and-gloss/",
 
   // --- 6. HERO SECTION ---
   hero: {
