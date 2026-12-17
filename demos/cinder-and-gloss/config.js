@@ -14,7 +14,9 @@
  * ============================================================================
  */
 
-window.SITE_CONFIG = {
+"use strict";
+
+const SITE_CONFIG_DATA = {
   // --- 0. DEMO DISCLAIMER BANNER (Set enabled: false when launching for a real paying client!) ---
   demoBanner: {
     enabled: true,
@@ -208,3 +210,17 @@ window.SITE_CONFIG = {
   serviceAreas: ["West Palm Beach", "Palm Beach Gardens", "Jupiter", "Wellington", "Delray Beach", "Boca Raton"],
   footerNote: "Fully mobile, insured, and locally owned. Built for drivers who care about their ride.",
 };
+
+(function lockSiteConfig(rootObj) {
+  const deepFreeze = (obj) => {
+    if (!obj || typeof obj !== "object" || Object.isFrozen(obj)) return obj;
+    Object.getOwnPropertyNames(obj).forEach((key) => deepFreeze(obj[key]));
+    return Object.freeze(obj);
+  };
+  Object.defineProperty(window, "SITE_CONFIG", {
+    value: deepFreeze(rootObj),
+    writable: false,
+    configurable: false,
+    enumerable: true,
+  });
+})(SITE_CONFIG_DATA);
