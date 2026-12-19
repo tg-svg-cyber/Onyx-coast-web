@@ -97,11 +97,11 @@
     if (cfg.theme.brandSoft) root.style.setProperty("--brand-soft", cfg.theme.brandSoft);
   }
 
-  document.title = `${cfg.studioName} | Custom Websites for Local Businesses`;
+  document.title = `${cfg.studioName} | Custom Websites for Local Service Businesses Nationwide`;
   const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc) metaDesc.setAttribute("content", `${cfg.studioName} (${cfg.location}) — ${cfg.tagline}`);
+  if (metaDesc) metaDesc.setAttribute("content", `${cfg.studioName} — ${cfg.tagline}`);
   const ogTitle = document.querySelector('meta[property="og:title"]');
-  if (ogTitle) ogTitle.setAttribute("content", `${cfg.studioName} | Custom Websites for Local Businesses`);
+  if (ogTitle) ogTitle.setAttribute("content", `${cfg.studioName} | Custom Websites for Local Service Businesses Nationwide`);
 
   // --- 2. HEADER, HERO, STATS, FOUNDER & FOOTER ---
   document.getElementById("nav-studio-name").textContent = cfg.studioName;
@@ -165,7 +165,7 @@
   }
 
   document.getElementById("footer-studio-name").textContent = cfg.studioName;
-  document.getElementById("footer-location").textContent = cfg.location;
+  document.getElementById("footer-location").textContent = cfg.footerLocation || cfg.location;
   document.getElementById("footer-year").textContent = new Date().getFullYear();
   document.getElementById("footer-copyright").textContent = cfg.studioName;
   document.getElementById("footer-founder").textContent = cfg.founderName;

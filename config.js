@@ -17,8 +17,9 @@ window.STUDIO_CONFIG = {
   studioName: "Onyx Coast Web",
   founderName: "Gavin T.",
   founderRole: "Founder & Solo Web Builder",
-  location: "West Palm Beach & Palm Beach County, FL",
-  tagline: "Custom Mobile-First Websites & Quote Tools Built Directly By Me Around Your Business",
+  location: "Palm Beach County, FL (Serving Nationwide)",
+  footerLocation: "Based in Palm Beach County, FL • Serving Local Service Businesses Nationwide",
+  tagline: "Based in Palm Beach County, FL — building fast, custom websites for local service businesses nationwide.",
   capacityDisplay: "3–4 active builds at a time",
   availabilityNote:
     "Solo-run studio: I intentionally cap active new builds at 3–4 at a time so every business gets direct, 1-on-1 focus. If spots are full, I'll let you know my next open week right away.",
@@ -48,11 +49,11 @@ window.STUDIO_CONFIG = {
 
   // --- 6. HERO SECTION ---
   hero: {
-    badge: "Palm Beach County • Solo Builder • Taking 3–4 Active Builds",
+    badge: "Palm Beach County, FL • Serving Nationwide • 3–4 Active Builds",
     headlineLead: "Websites Built Around How",
     headlineAccent: "Your Business Actually Works.",
     subheadline:
-      "Whether you run a barbershop, auto parts shop, mobile detailing crew, lawn service, or local brand—I personally design and build fast, mobile-first websites and interactive quote tools that turn local visitors into booked jobs. No agency handoffs, just direct 1-on-1 work with the founder.",
+      "Based in Palm Beach County, FL — I personally build fast, custom websites and interactive quote tools for local service businesses nationwide. Whether you run a barbershop, auto parts shop, mobile detailing crew, or lawn service, you work directly 1-on-1 with the founder—no agency handoffs.",
     primaryCta: "Request a Free Demo",
     secondaryCta: "See What I Build",
     stats: [
@@ -254,14 +255,19 @@ window.STUDIO_CONFIG = {
 
   // --- 13. ABOUT / FOUNDER CARD ---
   founderBio:
-    "Hi, I'm Gavin T.—the founder and sole web builder behind Onyx Coast Web right here in Florida. When you reach out, you're working directly with me from first preview to launch—no sales reps, no agency middlemen. I started Onyx Coast Web because I wanted to take real initiative, sharpen my craft in web design, and gain hands-on experience in tech while genuinely helping local small businesses. I intentionally cap active new builds at 3–4 at a time so every owner gets my full attention without draining their pockets on agency fees.",
+    "Hi, I'm Gavin T.—the founder and sole web builder behind Onyx Coast Web, based in Palm Beach County, South Florida and serving local service businesses nationwide. When you reach out, you're working directly with me from first preview to launch—no sales reps, no agency middlemen. I started Onyx Coast Web to sharpen my craft in web design and genuinely help hardworking small businesses grow online, whether you're down the road in Florida or across the country. I intentionally cap active new builds at 3–4 at a time so every owner gets my full attention without paying agency fees.",
 
   // --- 14. CLIENT POLICIES & FAQ ---
   faqs: [
     {
       question: "Are you an agency or a solo builder? How many clients do you take at once?",
       answer:
-        "Onyx Coast Web is run 100% by me (Gavin T.) right here in Palm Beach County—I'm the founder and sole builder behind every site. You communicate directly with the person designing, coding, and updating your website. To keep quality sharp and replies fast alongside my schedule, I cap active new website builds at 3–4 at a time (while continuing to support live Managed Plan clients). If all build spots are taken, I'll let you know my next open week right away.",
+        "Onyx Coast Web is run 100% by me (Gavin T.), based in Palm Beach County, FL and working remotely with local service businesses nationwide—I'm the founder and sole builder behind every site. You communicate directly with the person designing, coding, and updating your website. To keep quality sharp and replies fast alongside my schedule, I cap active new website builds at 3–4 at a time (while continuing to support live Managed Plan clients). If all build spots are taken, I'll let you know my next open week right away.",
+    },
+    {
+      question: "Do you work with businesses outside of Florida?",
+      answer:
+        "Yes! While I'm based in Palm Beach County, South Florida, I build and manage websites for local service businesses nationwide. Everything from your free mobile demo to revisions, domain setup, and monthly updates happens smoothly over email, phone, or Instagram DM—no in-person meeting required.",
     },
     {
       question: "Do you only build websites for car detailers?",
