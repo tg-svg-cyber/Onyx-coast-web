@@ -4,12 +4,33 @@
  * ============================================================================
  */
 
+"use strict";
+
 (function initStudioSite() {
   const cfg = window.STUDIO_CONFIG;
   if (!cfg) {
     console.error("STUDIO_CONFIG missing! Make sure config.js loads before app.js.");
     return;
   }
+
+  const UNSAFE_CHARS_RE = /[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g;
+  const UNSAFE_MULTILINE_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g;
+
+  const cleanSingleLine = (val, maxLen = 254) =>
+    String(val ?? "").replace(UNSAFE_CHARS_RE, " ").trim().slice(0, maxLen);
+
+  const cleanMultiline = (val, maxLen = 2000) =>
+    String(val ?? "").replace(/\r\n?/g, "\n").replace(UNSAFE_MULTILINE_RE, "").trim().slice(0, maxLen);
+
+  const cleanDigits = (val) => String(val ?? "").replace(/\D/g, "").slice(0, 15);
+
+  const safeCssColor = (val) => {
+    if (typeof val !== "string") return "";
+    const trimmed = val.trim();
+    if (/^#[0-9a-fA-F]{3,8}$/.test(trimmed)) return trimmed;
+    if (/^(?:rgba?|hsla?)\(\s*[0-9.,%\s/+-]{3,48}\)$/.test(trimmed)) return trimmed;
+    return "";
+  };
 
   const createEl = (tag, className, text) => {
     const el = document.createElement(tag);
@@ -18,15 +39,28 @@
     return el;
   };
 
-  // Safe URL sanitizer for config-driven links (blocks javascript:/data: protocols)
-  const safeHref = (rawUrl, fallback = "#") => {
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text ?? "";
+    return el;
+  };
+
+  // Safe URL sanitizer for config-driven links (blocks javascript:/data:/control-char/protocol-relative bypasses)
+  const safeHref = (
+    rawUrl,
+    fallback = "#request",
+    allowedProtocols = ["https:", "http:", "mailto:", "tel:", "sms:"]
+  ) => {
     if (typeof rawUrl !== "string") return fallback;
     const trimmed = rawUrl.trim();
-    if (!trimmed || trimmed.startsWith("//")) return fallback;
-    if (trimmed.startsWith("#")) return trimmed;
+    if (!trimmed || trimmed.startsWith("//") || trimmed.includes("\\")) return fallback;
+    if (/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/.test(trimmed)) return fallback;
+    if (trimmed.startsWith("#")) {
+      return /^#[A-Za-z0-9_-]+$/.test(trimmed) ? trimmed : fallback;
+    }
     try {
       const parsed = new URL(trimmed, window.location.href);
-      if (["https:", "http:", "mailto:", "tel:", "sms:"].includes(parsed.protocol)) {
+      if (allowedProtocols.includes(parsed.protocol)) {
         return trimmed;
       }
     } catch {
@@ -34,6 +68,8 @@
     }
     return fallback;
   };
+
+  const safeAssetSrc = (rawSrc) => safeHref(rawSrc, "", ["https:", "http:"]);
 
   // Pure DOM SVG icon builder (zero innerHTML sinks -> Trusted Types compatible)
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -91,10 +127,14 @@
   // --- 1. THEME TOKENS & METADATA ---
   const root = document.documentElement;
   if (cfg.theme) {
-    if (cfg.theme.brandColor) root.style.setProperty("--brand", cfg.theme.brandColor);
-    if (cfg.theme.brandDark) root.style.setProperty("--brand-dark", cfg.theme.brandDark);
-    if (cfg.theme.brandText) root.style.setProperty("--brand-text", cfg.theme.brandText);
-    if (cfg.theme.brandSoft) root.style.setProperty("--brand-soft", cfg.theme.brandSoft);
+    const brandColor = safeCssColor(cfg.theme.brandColor);
+    const brandDark = safeCssColor(cfg.theme.brandDark);
+    const brandText = safeCssColor(cfg.theme.brandText);
+    const brandSoft = safeCssColor(cfg.theme.brandSoft);
+    if (brandColor) root.style.setProperty("--brand", brandColor);
+    if (brandDark) root.style.setProperty("--brand-dark", brandDark);
+    if (brandText) root.style.setProperty("--brand-text", brandText);
+    if (brandSoft) root.style.setProperty("--brand-soft", brandSoft);
   }
 
   document.title = `${cfg.studioName} | Custom Websites for Local Service Businesses Nationwide`;
@@ -104,23 +144,25 @@
   if (ogTitle) ogTitle.setAttribute("content", `${cfg.studioName} | Custom Websites for Local Service Businesses Nationwide`);
 
   // --- 2. HEADER, HERO, STATS, FOUNDER & FOOTER ---
-  document.getElementById("nav-studio-name").textContent = cfg.studioName;
-  document.getElementById("hero-badge").textContent = cfg.hero.badge;
-  document.getElementById("hero-headline-lead").textContent = cfg.hero.headlineLead;
-  document.getElementById("hero-headline-accent").textContent = cfg.hero.headlineAccent;
-  document.getElementById("hero-subheadline").textContent = cfg.hero.subheadline;
-  document.getElementById("hero-primary-cta").textContent = cfg.hero.primaryCta;
-  document.getElementById("hero-secondary-cta").textContent = cfg.hero.secondaryCta;
+  setText("nav-studio-name", cfg.studioName);
+  setText("hero-badge", cfg.hero.badge);
+  setText("hero-headline-lead", cfg.hero.headlineLead);
+  setText("hero-headline-accent", cfg.hero.headlineAccent);
+  setText("hero-subheadline", cfg.hero.subheadline);
+  setText("hero-primary-cta", cfg.hero.primaryCta);
+  setText("hero-secondary-cta", cfg.hero.secondaryCta);
 
   const statsEl = document.getElementById("hero-stats");
-  (cfg.hero.stats || []).forEach((s) => {
-    const wrap = createEl("div");
-    wrap.append(createEl("dt", "", s.label), createEl("dd", "", s.value));
-    statsEl.append(wrap);
-  });
+  if (statsEl) {
+    (cfg.hero.stats || []).forEach((s) => {
+      const wrap = createEl("div");
+      wrap.append(createEl("dt", "", s.label), createEl("dd", "", s.value));
+      statsEl.append(wrap);
+    });
+  }
 
-  document.getElementById("founder-bio").textContent = cfg.founderBio;
-  document.getElementById("founder-name").textContent = `${cfg.founderName} (${cfg.founderRole})`;
+  setText("founder-bio", cfg.founderBio);
+  setText("founder-name", `${cfg.founderName} (${cfg.founderRole})`);
   const founderCapacityEl = document.getElementById("founder-capacity");
   if (founderCapacityEl && cfg.capacityDisplay) founderCapacityEl.textContent = cfg.capacityDisplay;
   const availabilityNoteEl = document.getElementById("availability-note");
@@ -130,45 +172,64 @@
   } else if (availabilityBannerEl) {
     availabilityBannerEl.hidden = true;
   }
-  document.getElementById("founder-location").textContent = cfg.location;
-  document.getElementById("contact-response-time").textContent = cfg.responseTime;
+  setText("founder-location", cfg.location);
+  setText("contact-response-time", cfg.responseTime);
 
+  const studioEmail = cleanSingleLine(cfg.email, 254).replace(/\s+/g, "");
   const emailLink = document.getElementById("contact-email-link");
-  emailLink.textContent = cfg.email;
-  emailLink.href = `mailto:${cfg.email}`;
+  if (emailLink && studioEmail) {
+    emailLink.textContent = studioEmail;
+    emailLink.href = safeHref(`mailto:${studioEmail}`, "#request", ["mailto:"]);
+  }
 
   const directEmailBtn = document.getElementById("direct-email-btn");
-  directEmailBtn.href = `mailto:${cfg.email}?subject=${encodeURIComponent(`Website Inquiry — ${cfg.studioName}`)}`;
+  if (directEmailBtn && studioEmail) {
+    directEmailBtn.href = safeHref(
+      `mailto:${studioEmail}?subject=${encodeURIComponent(`Website Inquiry — ${cleanSingleLine(cfg.studioName, 100)}`)}`,
+      "#request",
+      ["mailto:"]
+    );
+  }
 
   const igLink = document.getElementById("contact-ig-link");
   const directIgBtn = document.getElementById("direct-ig-btn");
   const footerIgLink = document.getElementById("footer-ig-link");
-  if (cfg.instagramHandle && cfg.instagramUrl) {
-    const safeIgUrl = safeHref(cfg.instagramUrl);
-    igLink.textContent = cfg.instagramHandle;
-    igLink.href = safeIgUrl;
-    directIgBtn.href = safeIgUrl;
-    footerIgLink.textContent = `Instagram (${cfg.instagramHandle})`;
-    footerIgLink.href = safeIgUrl;
+  const safeIgUrl = cfg.instagramHandle && cfg.instagramUrl
+    ? safeHref(cfg.instagramUrl, "", ["https:", "http:"])
+    : "";
+  if (safeIgUrl) {
+    if (igLink) {
+      igLink.textContent = cfg.instagramHandle;
+      igLink.href = safeIgUrl;
+    }
+    if (directIgBtn) directIgBtn.href = safeIgUrl;
+    if (footerIgLink) {
+      footerIgLink.textContent = `Instagram (${cfg.instagramHandle})`;
+      footerIgLink.href = safeIgUrl;
+    }
   } else {
-    document.getElementById("contact-ig-row").hidden = true;
-    directIgBtn.hidden = true;
-    footerIgLink.parentElement.hidden = true;
+    const igRow = document.getElementById("contact-ig-row");
+    if (igRow) igRow.hidden = true;
+    if (directIgBtn) directIgBtn.hidden = true;
+    if (footerIgLink?.parentElement) footerIgLink.parentElement.hidden = true;
   }
 
-  if (cfg.phoneDisplay && cfg.phoneDigits) {
+  const sanitizedPhoneDigits = cleanDigits(cfg.phoneDigits);
+  if (cfg.phoneDisplay && sanitizedPhoneDigits) {
     const phoneRow = document.getElementById("contact-phone-row");
     const phoneLink = document.getElementById("contact-phone-link");
-    phoneLink.textContent = cfg.phoneDisplay;
-    phoneLink.href = `tel:+${cfg.phoneDigits}`;
-    phoneRow.hidden = false;
+    if (phoneLink && phoneRow) {
+      phoneLink.textContent = cfg.phoneDisplay;
+      phoneLink.href = safeHref(`tel:+${sanitizedPhoneDigits}`, "#request", ["tel:"]);
+      phoneRow.hidden = false;
+    }
   }
 
-  document.getElementById("footer-studio-name").textContent = cfg.studioName;
-  document.getElementById("footer-location").textContent = cfg.footerLocation || cfg.location;
-  document.getElementById("footer-year").textContent = new Date().getFullYear();
-  document.getElementById("footer-copyright").textContent = cfg.studioName;
-  document.getElementById("footer-founder").textContent = cfg.founderName;
+  setText("footer-studio-name", cfg.studioName);
+  setText("footer-location", cfg.footerLocation || cfg.location);
+  setText("footer-year", String(new Date().getFullYear()));
+  setText("footer-copyright", cfg.studioName);
+  setText("footer-founder", cfg.founderName);
 
   // --- 3. INTERACTIVE HERO NICHE TABS & LIVE PHONE MOCKUP ---
   const tablist = document.querySelector(".niche-tablist");
@@ -295,40 +356,50 @@
   // --- 6. RENDER FEATURED CREDIBILITY DEMO & ADAPT EXAMPLES ---
   const demo = cfg.featuredDemo;
   const demoImg = document.getElementById("demo-img");
-  demoImg.src = demo.image;
-  demoImg.alt = demo.imageAlt;
-  document.getElementById("demo-badge").textContent = demo.badge;
-  document.getElementById("demo-title").textContent = demo.title;
-  document.getElementById("demo-subtitle").textContent = demo.subtitle;
+  const safeDemoImgSrc = safeAssetSrc(demo.image);
+  if (demoImg && safeDemoImgSrc) {
+    demoImg.src = safeDemoImgSrc;
+    demoImg.alt = demo.imageAlt || "";
+  }
+  setText("demo-badge", demo.badge);
+  setText("demo-title", demo.title);
+  setText("demo-subtitle", demo.subtitle);
 
   const demoFeaturesEl = document.getElementById("demo-features");
-  demo.features.forEach((feat) => {
-    const li = createEl("li");
-    const check = createEl("span", "feature-check", "✓");
-    check.setAttribute("aria-hidden", "true");
-    li.append(check, createEl("span", "", feat));
-    demoFeaturesEl.append(li);
-  });
+  if (demoFeaturesEl) {
+    demo.features.forEach((feat) => {
+      const li = createEl("li");
+      const check = createEl("span", "feature-check", "✓");
+      check.setAttribute("aria-hidden", "true");
+      li.append(check, createEl("span", "", feat));
+      demoFeaturesEl.append(li);
+    });
+  }
 
   const demoLiveLink = document.getElementById("demo-live-link");
   const demoImgLink = document.getElementById("demo-img-link");
   const mockDetailingLink = document.getElementById("mock-detailing-demo-link");
   const demoLinkNote = document.getElementById("demo-link-note");
-  if (cfg.cinderDemoUrl && cfg.cinderDemoUrl !== "#") {
-    const safeDemoUrl = safeHref(cfg.cinderDemoUrl);
-    demoLiveLink.href = safeDemoUrl;
+  const safeDemoUrl =
+    cfg.cinderDemoUrl && cfg.cinderDemoUrl !== "#"
+      ? safeHref(cfg.cinderDemoUrl, "", ["https:", "http:"])
+      : "";
+  if (safeDemoUrl) {
+    if (demoLiveLink) demoLiveLink.href = safeDemoUrl;
     if (demoImgLink) demoImgLink.href = safeDemoUrl;
     if (mockDetailingLink) mockDetailingLink.href = safeDemoUrl;
   } else {
-    demoLiveLink.href = "#request";
-    demoLiveLink.removeAttribute("target");
-    demoLiveLink.removeAttribute("rel");
+    if (demoLiveLink) {
+      demoLiveLink.href = "#request";
+      demoLiveLink.removeAttribute("target");
+      demoLiveLink.removeAttribute("rel");
+    }
     if (demoImgLink) {
       demoImgLink.href = "#request";
       demoImgLink.removeAttribute("target");
       demoImgLink.removeAttribute("rel");
     }
-    if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+    if (demoLinkNote && (location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
       demoLinkNote.hidden = false;
       demoLinkNote.textContent = "Local tip: paste your live Cinder & Gloss GitHub Pages link into config.js (cinderDemoUrl) so this button opens your live demo directly.";
     }
@@ -507,8 +578,27 @@
   const dialogRecap = document.getElementById("dialog-recap");
   const dialogMailtoLink = document.getElementById("dialog-mailto-link");
 
+  const FETCH_TIMEOUT_MS = 12000;
+  const SUBMIT_COOLDOWN_MS = 30000;
+  let isSubmitting = false;
+  let lastSubmitAt = 0;
+
+  const openModalSafely = (dlg) => {
+    if (dlg && typeof dlg.showModal === "function" && !dlg.open) {
+      dlg.showModal();
+    }
+  };
+
+  if (dialog) {
+    dialog.addEventListener("click", (ev) => {
+      if (ev.target === dialog && dialog.open) dialog.close();
+    });
+  }
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     formStatus.textContent = "";
     formStatus.className = "form-status";
 
@@ -531,28 +621,32 @@
       return;
     }
 
-    const botcheckInput = form.querySelector('input[name="botcheck"]');
-    const isBot = Boolean(botcheckInput && botcheckInput.checked);
+    const getBotcheckValue = (formEl) => {
+      const el = formEl.querySelector('[name="botcheck"]');
+      if (!el) return false;
+      if (el.type === "checkbox" || el.type === "radio") {
+        if (el.checked) return true;
+        const defaultAttr = el.getAttribute("value") ?? "on";
+        const rawVal = String(el.value ?? "").trim();
+        return rawVal !== "" && rawVal !== defaultAttr ? cleanSingleLine(rawVal, 80) : false;
+      }
+      const textVal = cleanSingleLine(el.value, 80);
+      return textVal ? textVal : false;
+    };
 
-    const selectedPlan = document.querySelector('input[name="planChoice"]:checked')?.value || "Free Demo Preview First";
-    const name = document.getElementById("client-name").value.trim();
-    const businessName = document.getElementById("business-name").value.trim();
-    const industry = document.getElementById("business-type").value.trim();
-    const email = document.getElementById("client-email").value.trim();
-    const phoneOrIg = document.getElementById("client-phone").value.trim() || "Not provided";
-    const city = document.getElementById("client-city").value.trim() || "Not provided";
-    const notes = document.getElementById("project-notes").value.trim();
+    const botcheck = getBotcheckValue(form);
 
-    // Silently discard automated honeypot submissions without calling Web3Forms
-    if (isBot) {
-      dialogTitle.textContent = "Project Request Sent!";
-      dialogMsg.textContent = `Thanks, ${name}! Your request has been received.`;
-      dialogRecap.textContent = "";
-      dialogMailtoLink.hidden = true;
-      dialog.showModal();
-      form.reset();
-      return;
-    }
+    const selectedPlan = cleanSingleLine(
+      document.querySelector('input[name="planChoice"]:checked')?.value || "Free Demo Preview First",
+      120
+    );
+    const name = cleanSingleLine(document.getElementById("client-name")?.value, 100);
+    const businessName = cleanSingleLine(document.getElementById("business-name")?.value, 120);
+    const industry = cleanSingleLine(document.getElementById("business-type")?.value, 100);
+    const email = cleanSingleLine(document.getElementById("client-email")?.value, 254).replace(/\s+/g, "");
+    const phoneOrIg = cleanSingleLine(document.getElementById("client-phone")?.value, 80) || "Not provided";
+    const city = cleanSingleLine(document.getElementById("client-city")?.value, 100) || "Not provided";
+    const notes = cleanMultiline(document.getElementById("project-notes")?.value, 2000);
 
     const recapText = [
       `Plan Interest: ${selectedPlan}`,
@@ -563,31 +657,53 @@
       `Project Notes: ${notes}`,
     ].join("\n");
 
-    const mailtoHref = `mailto:${cfg.email}?subject=${encodeURIComponent(
-      `New Website Request: ${businessName} (${selectedPlan})`
-    )}&body=${encodeURIComponent(recapText)}`;
+    const mailtoHref = safeHref(
+      `mailto:${studioEmail}?subject=${encodeURIComponent(
+        `New Website Request: ${businessName} (${selectedPlan})`
+      )}&body=${encodeURIComponent(recapText)}`,
+      "#request",
+      ["mailto:"]
+    );
 
-    dialogRecap.textContent = recapText;
-    dialogMailtoLink.href = mailtoHref;
+    if (dialogRecap) dialogRecap.textContent = recapText;
+    if (dialogMailtoLink) dialogMailtoLink.href = mailtoHref;
 
     if (!cfg.web3formsKey || cfg.web3formsKey === "DEMO_MODE") {
-      dialogTitle.textContent = "Almost Sent — Tap Email Below!";
-      dialogMsg.textContent = `Your request summary is ready for ${cfg.founderName}. Tap "Send via Email App" below to send it directly to ${cfg.email}—I usually reply within 24 hours.`;
-      dialogMailtoLink.hidden = false;
-      dialog.showModal();
+      if (botcheck) {
+        form.reset();
+        return;
+      }
+      if (dialogTitle) dialogTitle.textContent = "Almost Sent — Tap Email Below!";
+      if (dialogMsg) {
+        dialogMsg.textContent = `Your request summary is ready for ${cfg.founderName}. Tap "Send via Email App" below to send it directly to ${studioEmail}—I usually reply within 24 hours.`;
+      }
+      if (dialogMailtoLink) dialogMailtoLink.hidden = false;
+      openModalSafely(dialog);
       return;
     }
 
+    const now = Date.now();
+    if (lastSubmitAt && now - lastSubmitAt < SUBMIT_COOLDOWN_MS) {
+      const waitSecs = Math.ceil((SUBMIT_COOLDOWN_MS - (now - lastSubmitAt)) / 1000);
+      formStatus.textContent = `Request already sent—please wait ${waitSecs}s before submitting another request.`;
+      formStatus.classList.add("is-error");
+      return;
+    }
+
+    isSubmitting = true;
     submitBtn.disabled = true;
     const origText = submitBtn.textContent;
     submitBtn.textContent = "Sending Request...";
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
     try {
       const payload = {
         access_key: cfg.web3formsKey,
-        botcheck: isBot,
+        botcheck,
         subject: `New Studio Lead: ${businessName} (${selectedPlan})`,
-        from_name: cfg.studioName,
+        from_name: cleanSingleLine(cfg.studioName, 100),
         replyto: email,
         plan: selectedPlan,
         name,
@@ -601,21 +717,34 @@
 
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
+        mode: "cors",
+        credentials: "omit",
+        referrerPolicy: "strict-origin-when-cross-origin",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = await res.json();
-      if (!res.ok || !data.success) throw new Error(data.message || "Submit failed");
+      const data = await res.json().catch(() => null);
+      if (botcheck) lastSubmitAt = Date.now();
+      if (!res.ok || !data?.success) throw new Error(data?.message || "Submit failed");
 
-      dialogTitle.textContent = "Project Request Sent!";
-      dialogMsg.textContent = `Thanks, ${name}! ${cfg.founderName} received your details for ${businessName} and will reply to ${email} within 24 hours.`;
-      dialogMailtoLink.hidden = true;
-      dialog.showModal();
+      lastSubmitAt = Date.now();
+      if (dialogTitle) dialogTitle.textContent = "Project Request Sent!";
+      if (dialogMsg) {
+        dialogMsg.textContent = `Thanks, ${name}! ${cfg.founderName} received your details for ${businessName} and will reply to ${email} within 24 hours.`;
+      }
+      if (dialogMailtoLink) dialogMailtoLink.hidden = true;
+      openModalSafely(dialog);
       form.reset();
-    } catch {
-      formStatus.textContent = `Could not send automatically—email ${cfg.email} directly or DM me on Instagram!`;
+    } catch (err) {
+      const timedOut = err && err.name === "AbortError";
+      formStatus.textContent = timedOut
+        ? `Connection timed out—email ${studioEmail} directly or DM me on Instagram!`
+        : `Could not send automatically—email ${studioEmail} directly or DM me on Instagram!`;
       formStatus.classList.add("is-error");
     } finally {
+      clearTimeout(timeoutId);
+      isSubmitting = false;
       submitBtn.disabled = false;
       submitBtn.textContent = origText;
     }

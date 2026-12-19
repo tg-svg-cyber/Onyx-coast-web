@@ -8,12 +8,33 @@
  * ============================================================================
  */
 
+"use strict";
+
 (function initSite() {
   const cfg = window.SITE_CONFIG;
   if (!cfg) {
     console.error("SITE_CONFIG missing! Make sure config.js loads before app.js.");
     return;
   }
+
+  const UNSAFE_CHARS_RE = /[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g;
+  const UNSAFE_MULTILINE_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g;
+
+  const cleanSingleLine = (val, maxLen = 254) =>
+    String(val ?? "").replace(UNSAFE_CHARS_RE, " ").trim().slice(0, maxLen);
+
+  const cleanMultiline = (val, maxLen = 1500) =>
+    String(val ?? "").replace(/\r\n?/g, "\n").replace(UNSAFE_MULTILINE_RE, "").trim().slice(0, maxLen);
+
+  const cleanDigits = (val) => String(val ?? "").replace(/\D/g, "").slice(0, 15);
+
+  const safeCssColor = (val) => {
+    if (typeof val !== "string") return "";
+    const trimmed = val.trim();
+    if (/^#[0-9a-fA-F]{3,8}$/.test(trimmed)) return trimmed;
+    if (/^(?:rgba?|hsla?)\(\s*[0-9.,%\s/+-]{3,48}\)$/.test(trimmed)) return trimmed;
+    return "";
+  };
 
   // --- Helper: clean DOM creation (safer than raw innerHTML!) ---
   const createEl = (tag, className, text) => {
@@ -23,15 +44,28 @@
     return el;
   };
 
-  // Safe URL sanitizer for config-driven links (blocks javascript:/data: protocols)
-  const safeHref = (rawUrl, fallback = "#") => {
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text ?? "";
+    return el;
+  };
+
+  // Safe URL sanitizer for config-driven links (blocks javascript:/data:/control-char/protocol-relative bypasses)
+  const safeHref = (
+    rawUrl,
+    fallback = "#quote",
+    allowedProtocols = ["https:", "http:", "mailto:", "tel:", "sms:"]
+  ) => {
     if (typeof rawUrl !== "string") return fallback;
     const trimmed = rawUrl.trim();
-    if (!trimmed || trimmed.startsWith("//")) return fallback;
-    if (trimmed.startsWith("#")) return trimmed;
+    if (!trimmed || trimmed.startsWith("//") || trimmed.includes("\\")) return fallback;
+    if (/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/.test(trimmed)) return fallback;
+    if (trimmed.startsWith("#")) {
+      return /^#[A-Za-z0-9_-]+$/.test(trimmed) ? trimmed : fallback;
+    }
     try {
       const parsed = new URL(trimmed, window.location.href);
-      if (["https:", "http:", "mailto:", "tel:", "sms:"].includes(parsed.protocol)) {
+      if (allowedProtocols.includes(parsed.protocol)) {
         return trimmed;
       }
     } catch {
@@ -39,6 +73,8 @@
     }
     return fallback;
   };
+
+  const safeAssetSrc = (rawSrc) => safeHref(rawSrc, "", ["https:", "http:"]);
 
   const formatMoney = (amount) => `$${Number(amount).toLocaleString("en-US")}`;
 
@@ -51,14 +87,18 @@
   // --- 0. OPTIONAL CONCEPT DEMO DISCLAIMER BANNER ---
   const demoBar = document.getElementById("demo-disclaimer-bar");
   if (demoBar && cfg.demoBanner && cfg.demoBanner.enabled) {
-    document.getElementById("demo-disclaimer-badge").textContent = cfg.demoBanner.badge || "Concept Demo";
-    document.getElementById("demo-disclaimer-text").textContent = cfg.demoBanner.text || "";
+    setText("demo-disclaimer-badge", cfg.demoBanner.badge || "Concept Demo");
+    setText("demo-disclaimer-text", cfg.demoBanner.text || "");
     const demoLink = document.getElementById("demo-disclaimer-link");
-    if (cfg.demoBanner.linkLabel && cfg.demoBanner.linkUrl) {
+    const safeDemoLinkUrl =
+      cfg.demoBanner.linkLabel && cfg.demoBanner.linkUrl
+        ? safeHref(cfg.demoBanner.linkUrl, "", ["https:", "http:"])
+        : "";
+    if (demoLink && safeDemoLinkUrl) {
       demoLink.textContent = cfg.demoBanner.linkLabel;
-      demoLink.href = safeHref(cfg.demoBanner.linkUrl);
+      demoLink.href = safeDemoLinkUrl;
       demoLink.hidden = false;
-    } else {
+    } else if (demoLink) {
       demoLink.hidden = true;
     }
     demoBar.hidden = false;
@@ -67,10 +107,14 @@
   // --- 1. APPLY THEME CSS VARIABLES & PAGE METADATA ---
   const root = document.documentElement;
   if (cfg.theme) {
-    if (cfg.theme.brandColor) root.style.setProperty("--brand", cfg.theme.brandColor);
-    if (cfg.theme.brandDark) root.style.setProperty("--brand-dark", cfg.theme.brandDark);
-    if (cfg.theme.brandText) root.style.setProperty("--brand-text", cfg.theme.brandText);
-    if (cfg.theme.brandSoft) root.style.setProperty("--brand-soft", cfg.theme.brandSoft);
+    const brandColor = safeCssColor(cfg.theme.brandColor);
+    const brandDark = safeCssColor(cfg.theme.brandDark);
+    const brandText = safeCssColor(cfg.theme.brandText);
+    const brandSoft = safeCssColor(cfg.theme.brandSoft);
+    if (brandColor) root.style.setProperty("--brand", brandColor);
+    if (brandDark) root.style.setProperty("--brand-dark", brandDark);
+    if (brandText) root.style.setProperty("--brand-text", brandText);
+    if (brandSoft) root.style.setProperty("--brand-soft", brandSoft);
   }
 
   document.title = `${cfg.businessName} | Instant Quote & Booking`;
@@ -82,68 +126,92 @@
   if (ogDesc) ogDesc.setAttribute("content", `${cfg.tagline} — Serving ${cfg.city}.`);
 
   // --- 2. POPULATE HEADER, HERO & FOOTER TEXT ---
-  const telHref = `tel:+${cfg.phoneDigits}`;
-  document.getElementById("nav-brand-name").textContent = cfg.shortName || cfg.businessName;
-  document.getElementById("nav-phone-text").textContent = cfg.phoneDisplay;
-  document.getElementById("nav-phone-link").href = telHref;
-  document.getElementById("mobile-call-btn").href = telHref;
+  const sanitizedPhoneDigits = cleanDigits(cfg.phoneDigits);
+  const telHref = sanitizedPhoneDigits
+    ? safeHref(`tel:+${sanitizedPhoneDigits}`, "#quote", ["tel:"])
+    : "#quote";
+  setText("nav-brand-name", cfg.shortName || cfg.businessName);
+  setText("nav-phone-text", cfg.phoneDisplay);
+  const navPhoneLink = document.getElementById("nav-phone-link");
+  if (navPhoneLink) navPhoneLink.href = telHref;
+  const mobileCallBtn = document.getElementById("mobile-call-btn");
+  if (mobileCallBtn) mobileCallBtn.href = telHref;
 
-  document.getElementById("hero-badge").textContent = cfg.hero.badge;
-  document.getElementById("hero-headline").textContent = cfg.hero.headline;
-  document.getElementById("hero-subheadline").textContent = cfg.hero.subheadline;
-  document.getElementById("hero-primary-cta").textContent = cfg.hero.primaryCta;
-  document.getElementById("hero-secondary-cta").textContent = `${cfg.hero.secondaryCta} • ${cfg.phoneDisplay}`;
-  document.getElementById("hero-secondary-cta").href = telHref;
-  document.getElementById("hero-city").textContent = cfg.city;
-  document.getElementById("hero-hours").textContent = cfg.hours;
+  setText("hero-badge", cfg.hero.badge);
+  setText("hero-headline", cfg.hero.headline);
+  setText("hero-subheadline", cfg.hero.subheadline);
+  setText("hero-primary-cta", cfg.hero.primaryCta);
+  const heroSecondaryCta = document.getElementById("hero-secondary-cta");
+  if (heroSecondaryCta) {
+    heroSecondaryCta.textContent = `${cfg.hero.secondaryCta} • ${cfg.phoneDisplay}`;
+    heroSecondaryCta.href = telHref;
+  }
+  setText("hero-city", cfg.city);
+  setText("hero-hours", cfg.hours);
 
   const heroImg = document.getElementById("hero-img");
-  if (cfg.hero.image) {
-    heroImg.src = cfg.hero.image;
+  const safeHeroImgSrc = cfg.hero.image ? safeAssetSrc(cfg.hero.image) : "";
+  if (heroImg && safeHeroImgSrc) {
+    heroImg.src = safeHeroImgSrc;
     heroImg.alt = cfg.hero.imageAlt || "";
-  } else {
+  } else if (heroImg) {
     heroImg.hidden = true;
   }
 
   // Quote section copy
   const qs = cfg.quoteSection;
-  document.getElementById("quote-eyebrow").textContent = qs.eyebrow;
-  document.getElementById("quote-heading").textContent = qs.title;
-  document.getElementById("quote-subtitle").textContent = qs.subtitle;
-  document.getElementById("size-step-legend").textContent = qs.sizeStepLabel;
-  document.getElementById("package-step-legend").textContent = qs.packageStepLabel;
-  document.getElementById("addons-step-legend").textContent = qs.addonsStepLabel;
-  document.getElementById("contact-step-legend").textContent = qs.contactStepLabel;
+  setText("quote-eyebrow", qs.eyebrow);
+  setText("quote-heading", qs.title);
+  setText("quote-subtitle", qs.subtitle);
+  setText("size-step-legend", qs.sizeStepLabel);
+  setText("package-step-legend", qs.packageStepLabel);
+  setText("addons-step-legend", qs.addonsStepLabel);
+  setText("contact-step-legend", qs.contactStepLabel);
 
   const addrLabel = document.getElementById("address-field-label");
-  addrLabel.textContent = `${qs.addressLabel} `;
-  const reqStar = createEl("span", "req", "*");
-  reqStar.setAttribute("aria-hidden", "true");
-  addrLabel.append(reqStar);
+  if (addrLabel) {
+    addrLabel.textContent = `${qs.addressLabel} `;
+    const reqStar = createEl("span", "req", "*");
+    reqStar.setAttribute("aria-hidden", "true");
+    addrLabel.append(reqStar);
+  }
 
-  document.getElementById("customer-address").placeholder = qs.addressPlaceholder;
-  document.getElementById("customer-notes").placeholder = qs.notesPlaceholder;
+  const addrInput = document.getElementById("customer-address");
+  if (addrInput) addrInput.placeholder = qs.addressPlaceholder;
+  const notesInput = document.getElementById("customer-notes");
+  if (notesInput) notesInput.placeholder = qs.notesPlaceholder;
 
   // Footer
-  document.getElementById("footer-brand-name").textContent = cfg.businessName;
-  document.getElementById("footer-note").textContent = cfg.footerNote;
-  document.getElementById("footer-areas").textContent = cfg.serviceAreas.join(" • ");
+  setText("footer-brand-name", cfg.businessName);
+  setText("footer-note", cfg.footerNote);
+  setText("footer-areas", cfg.serviceAreas.join(" • "));
   const footerPhone = document.getElementById("footer-phone");
-  footerPhone.textContent = cfg.phoneDisplay;
-  footerPhone.href = telHref;
+  if (footerPhone) {
+    footerPhone.textContent = cfg.phoneDisplay;
+    footerPhone.href = telHref;
+  }
+  const cleanBizEmail = cleanSingleLine(cfg.email, 254).replace(/\s+/g, "");
   const footerEmail = document.getElementById("footer-email");
-  footerEmail.textContent = cfg.email;
-  footerEmail.href = `mailto:${cfg.email}`;
-  if (cfg.instagramHandle && cfg.instagramUrl) {
+  if (footerEmail && cleanBizEmail) {
+    footerEmail.textContent = cleanBizEmail;
+    footerEmail.href = safeHref(`mailto:${cleanBizEmail}`, "#quote", ["mailto:"]);
+  }
+  const safeBizIgUrl =
+    cfg.instagramHandle && cfg.instagramUrl
+      ? safeHref(cfg.instagramUrl, "", ["https:", "http:"])
+      : "";
+  if (safeBizIgUrl) {
     const igItem = document.getElementById("footer-instagram-item");
     const igLink = document.getElementById("footer-instagram");
-    igLink.textContent = `Instagram: ${cfg.instagramHandle}`;
-    igLink.href = safeHref(cfg.instagramUrl);
-    igItem.hidden = false;
+    if (igLink && igItem) {
+      igLink.textContent = `Instagram: ${cfg.instagramHandle}`;
+      igLink.href = safeBizIgUrl;
+      igItem.hidden = false;
+    }
   }
-  document.getElementById("footer-hours").textContent = cfg.hours;
-  document.getElementById("footer-year").textContent = new Date().getFullYear();
-  document.getElementById("footer-copyright-name").textContent = cfg.businessName;
+  setText("footer-hours", cfg.hours);
+  setText("footer-year", String(new Date().getFullYear()));
+  setText("footer-copyright-name", cfg.businessName);
 
   // --- 3. RENDER TRUST BAR (pure DOM SVG creation — zero innerHTML sinks) ---
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -359,7 +427,12 @@
   };
 
   const buildSmsHref = (state, customerName, customerAddress) => {
-    return `sms:+${cfg.phoneDigits}?body=${encodeURIComponent(buildQuoteMessage(state, customerName, customerAddress))}`;
+    if (!sanitizedPhoneDigits) return "#quote";
+    return safeHref(
+      `sms:+${sanitizedPhoneDigits}?body=${encodeURIComponent(buildQuoteMessage(state, customerName, customerAddress))}`,
+      "#quote",
+      ["sms:"]
+    );
   };
 
   const updateQuote = () => {
@@ -561,8 +634,27 @@
   const dialogRecap = document.getElementById("dialog-recap");
   const dialogSmsLink = document.getElementById("dialog-sms-link");
 
+  const FETCH_TIMEOUT_MS = 12000;
+  const SUBMIT_COOLDOWN_MS = 30000;
+  let isSubmitting = false;
+  let lastSubmitAt = 0;
+
+  const openModalSafely = (dlg) => {
+    if (dlg && typeof dlg.showModal === "function" && !dlg.open) {
+      dlg.showModal();
+    }
+  };
+
+  if (dialog) {
+    dialog.addEventListener("click", (ev) => {
+      if (ev.target === dialog && dialog.open) dialog.close();
+    });
+  }
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     formStatus.textContent = "";
     formStatus.className = "form-status";
 
@@ -586,25 +678,27 @@
       return;
     }
 
-    const botcheckInput = form.querySelector('input[name="botcheck"]');
-    const isBot = Boolean(botcheckInput && botcheckInput.checked);
+    const getBotcheckValue = (formEl) => {
+      const el = formEl.querySelector('[name="botcheck"]');
+      if (!el) return false;
+      if (el.type === "checkbox" || el.type === "radio") {
+        if (el.checked) return true;
+        const defaultAttr = el.getAttribute("value") ?? "on";
+        const rawVal = String(el.value ?? "").trim();
+        return rawVal !== "" && rawVal !== defaultAttr ? cleanSingleLine(rawVal, 80) : false;
+      }
+      const textVal = cleanSingleLine(el.value, 80);
+      return textVal ? textVal : false;
+    };
+
+    const botcheck = getBotcheckValue(form);
 
     const state = getQuoteState();
-    const customerName = document.getElementById("customer-name").value.trim();
-    const customerPhone = document.getElementById("customer-phone").value.trim();
-    const customerEmail = document.getElementById("customer-email").value.trim();
-    const customerAddress = document.getElementById("customer-address").value.trim();
-    const customerNotes = document.getElementById("customer-notes").value.trim();
-
-    // Silently discard automated honeypot submissions without calling Web3Forms
-    if (isBot) {
-      dialogMsg.textContent = `Thanks, ${customerName}! Your quote request has been received.`;
-      dialogRecap.textContent = "";
-      dialog.showModal();
-      form.reset();
-      updateQuote();
-      return;
-    }
+    const customerName = cleanSingleLine(document.getElementById("customer-name")?.value, 100);
+    const customerPhone = cleanSingleLine(document.getElementById("customer-phone")?.value, 40);
+    const customerEmail = cleanSingleLine(document.getElementById("customer-email")?.value, 254).replace(/\s+/g, "");
+    const customerAddress = cleanSingleLine(document.getElementById("customer-address")?.value, 180);
+    const customerNotes = cleanMultiline(document.getElementById("customer-notes")?.value, 1500);
 
     const addonLabels = state.addons.length
       ? state.addons.map((a) => `${a.label} (+${formatMoney(a.price)})`).join(", ")
@@ -620,31 +714,50 @@
     ].join("\n");
 
     const openSuccessDialog = (isDemo) => {
-      dialogMsg.textContent = isDemo
-        ? `Live Demo Preview: On a real client site, this quote is emailed straight to ${cfg.businessName} via Web3Forms.`
-        : `Thanks, ${customerName}! We received your quote request and will text ${customerPhone} shortly to confirm your spot.`;
-      dialogRecap.textContent = recapText;
-      dialogSmsLink.href = buildSmsHref(state, customerName, customerAddress);
-      dialog.showModal();
+      if (dialogMsg) {
+        dialogMsg.textContent = isDemo
+          ? `Live Demo Preview: On a real client site, this quote is emailed straight to ${cfg.businessName} via Web3Forms.`
+          : `Thanks, ${customerName}! We received your quote request and will text ${customerPhone} shortly to confirm your spot.`;
+      }
+      if (dialogRecap) dialogRecap.textContent = recapText;
+      if (dialogSmsLink) dialogSmsLink.href = buildSmsHref(state, customerName, customerAddress);
+      openModalSafely(dialog);
     };
 
     // DEMO_MODE lets you pitch & demo live sites with zero backend setup
     if (!cfg.web3formsKey || cfg.web3formsKey === "DEMO_MODE") {
+      if (botcheck) {
+        form.reset();
+        updateQuote();
+        return;
+      }
       openSuccessDialog(true);
       return;
     }
 
+    const now = Date.now();
+    if (lastSubmitAt && now - lastSubmitAt < SUBMIT_COOLDOWN_MS) {
+      const waitSecs = Math.ceil((SUBMIT_COOLDOWN_MS - (now - lastSubmitAt)) / 1000);
+      formStatus.textContent = `Quote already sent—please wait ${waitSecs}s before sending another request.`;
+      formStatus.classList.add("is-error");
+      return;
+    }
+
     // LIVE MODE: POST JSON to Web3Forms over HTTPS
+    isSubmitting = true;
     submitBtn.disabled = true;
     const originalBtnText = submitBtn.textContent;
     submitBtn.textContent = "Sending Quote...";
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
     try {
       const payload = {
         access_key: cfg.web3formsKey,
-        botcheck: isBot,
+        botcheck,
         subject: `New ${formatMoney(state.total)} Quote Request — ${customerName}`,
-        from_name: cfg.businessName,
+        from_name: cleanSingleLine(cfg.businessName, 100),
         name: customerName,
         phone: customerPhone,
         email: customerEmail || "Not provided",
@@ -659,22 +772,33 @@
 
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
+        mode: "cors",
+        credentials: "omit",
+        referrerPolicy: "strict-origin-when-cross-origin",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
       });
 
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.message || "Submission failed");
+      const data = await res.json().catch(() => null);
+      if (botcheck) lastSubmitAt = Date.now();
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.message || "Submission failed");
       }
 
+      lastSubmitAt = Date.now();
       openSuccessDialog(false);
       form.reset();
       updateQuote();
     } catch (err) {
-      formStatus.textContent = `Could not send automatically—tap "Text Us This Quote" above or call ${cfg.phoneDisplay}.`;
+      const timedOut = err && err.name === "AbortError";
+      formStatus.textContent = timedOut
+        ? `Connection timed out—tap "Text Us This Quote" above or call ${cfg.phoneDisplay}.`
+        : `Could not send automatically—tap "Text Us This Quote" above or call ${cfg.phoneDisplay}.`;
       formStatus.classList.add("is-error");
     } finally {
+      clearTimeout(timeoutId);
+      isSubmitting = false;
       submitBtn.disabled = false;
       submitBtn.textContent = originalBtnText;
     }

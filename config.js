@@ -12,7 +12,9 @@
  * ============================================================================
  */
 
-window.STUDIO_CONFIG = {
+"use strict";
+
+const STUDIO_CONFIG_DATA = {
   // --- 1. STUDIO IDENTITY, FOUNDER INFO & AVAILABILITY ---
   studioName: "Onyx Coast Web",
   founderName: "Gavin T.",
@@ -296,3 +298,17 @@ window.STUDIO_CONFIG = {
     },
   ],
 };
+
+(function lockStudioConfig(rootObj) {
+  const deepFreeze = (obj) => {
+    if (!obj || typeof obj !== "object" || Object.isFrozen(obj)) return obj;
+    Object.getOwnPropertyNames(obj).forEach((key) => deepFreeze(obj[key]));
+    return Object.freeze(obj);
+  };
+  Object.defineProperty(window, "STUDIO_CONFIG", {
+    value: deepFreeze(rootObj),
+    writable: false,
+    configurable: false,
+    enumerable: true,
+  });
+})(STUDIO_CONFIG_DATA);
